@@ -1,0 +1,53 @@
+{
+  "name": "@pros/backend",
+  "version": "1.0.0",
+  "private": true,
+  "main": "dist/index.js",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "test": "jest",
+    "test:fixtures": "tsx scripts/test-fixtures.ts",
+    "lint": "eslint src --ext .ts",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate": "prisma migrate dev",
+    "prisma:studio": "prisma studio",
+    "seed": "tsx scripts/seed.ts",
+    "seed:dev": "tsx scripts/seed.ts",
+    "seed:test": "NODE_ENV=test tsx scripts/seed.ts"
+  },
+  "dependencies": {
+    "@apollo/server": "^4.9.0",
+    "@prisma/client": "^5.2.0",
+    "@types/bcryptjs": "^2.4.6",
+    "bcrypt": "^5.1.1",
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "geoip-lite": "^1.4.10",
+    "graphql": "^16.8.0",
+    "graphql-scalars": "^1.25.0",
+    "graphql-type-json": "^0.3.2",
+    "jsonwebtoken": "^9.0.2",
+    "tailwind-merge": "^3.4.0",
+    "ua-parser-js": "^2.0.8"
+  },
+  "devDependencies": {
+    "@types/bcrypt": "^5.0.0",
+    "@types/cors": "^2.8.13",
+    "@types/express": "^4.17.17",
+    "@types/geoip-lite": "^1.4.4",
+    "@types/jest": "^29.5.3",
+    "@types/jsonwebtoken": "^9.0.2",
+    "@types/node": "^20.4.5",
+    "@types/ua-parser-js": "^0.7.39",
+    "fast-check": "^3.12.0",
+    "jest": "^29.6.2",
+    "prisma": "^5.2.0",
+    "ts-jest": "^29.1.1",
+    "tsx": "^3.12.7",
+    "typescript": "^5.1.6"
+  }
+}

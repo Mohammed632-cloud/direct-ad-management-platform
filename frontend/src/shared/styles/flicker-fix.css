@@ -1,0 +1,254 @@
+/**
+ * Flicker Fix CSS
+ * 
+ * Additional CSS rules to prevent flickering and improve animation performance
+ */
+
+/* Prevent sub-pixel rendering issues */
+.tooltip-container,
+.dropdown-container,
+.floating-element {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  perspective: 1000px;
+}
+
+/* Smooth transitions for all interactive elements */
+.tooltip-element {
+  transition: opacity 150ms ease-out, transform 150ms ease-out;
+  will-change: opacity, transform;
+}
+
+.dropdown-element {
+  transition: opacity 200ms ease-out, transform 200ms ease-out;
+  will-change: opacity, transform;
+}
+
+/* Prevent layout thrashing during animations */
+.stable-position {
+  contain: layout style paint;
+}
+
+/* Hardware acceleration for smooth animations */
+.hw-accelerated {
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+/* Prevent flickering during hover state changes */
+.hover-stable {
+  transition: all 150ms ease-out;
+}
+
+.hover-stable:hover {
+  transform: translateZ(0);
+}
+
+/* Fix for tooltip positioning stability */
+.tooltip-stable {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+/* Fix for dropdown positioning stability */
+.dropdown-stable {
+  position: fixed;
+  z-index: 9998;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+/* Prevent text selection flickering */
+.no-select {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+/* Smooth opacity transitions */
+.fade-in {
+  opacity: 0;
+  transition: opacity 150ms ease-out;
+}
+
+.fade-in.visible {
+  opacity: 1;
+}
+
+/* Scale animations without flickering */
+.scale-in {
+  opacity: 0;
+  transform: scale(0.95) translateZ(0);
+  transition: opacity 150ms ease-out, transform 150ms ease-out;
+}
+
+.scale-in.visible {
+  opacity: 1;
+  transform: scale(1) translateZ(0);
+}
+
+/* Prevent scrollbar flickering */
+.stable-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(156, 163, 175, 0.5) transparent;
+}
+
+.stable-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.stable-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.stable-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(156, 163, 175, 0.5);
+  border-radius: 3px;
+}
+
+.stable-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(156, 163, 175, 0.7);
+}
+
+/* Fix for floating label animations */
+.floating-label-stable {
+  transition: all 150ms ease-out;
+  transform: translateZ(0);
+}
+
+/* Prevent button state flickering */
+.button-stable {
+  transition: all 150ms ease-out;
+  transform: translateZ(0);
+}
+
+.button-stable:hover,
+.button-stable:focus {
+  transform: translateZ(0);
+}
+
+/* Fix for modal backdrop flickering */
+.modal-backdrop-stable {
+  backdrop-filter: blur(4px);
+  transition: backdrop-filter 200ms ease-out, opacity 200ms ease-out;
+}
+
+/* Prevent input focus flickering */
+.input-stable {
+  transition: border-color 150ms ease-out, box-shadow 150ms ease-out;
+}
+
+.input-stable:focus {
+  transform: translateZ(0);
+}
+
+/* Fix for table row hover flickering */
+.table-row-stable {
+  transition: background-color 150ms ease-out;
+}
+
+.table-row-stable:hover {
+  transform: translateZ(0);
+}
+
+/* Prevent icon flickering */
+.icon-stable {
+  transition: transform 150ms ease-out, color 150ms ease-out;
+  transform: translateZ(0);
+}
+
+/* Fix for loading state flickering */
+.loading-stable {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* Prevent form validation flickering */
+.validation-stable {
+  transition: border-color 150ms ease-out, color 150ms ease-out;
+}
+
+/* Fix for accordion animation flickering */
+.accordion-stable {
+  transition: height 200ms ease-out;
+  overflow: hidden;
+}
+
+/* Prevent sidebar toggle flickering */
+.sidebar-stable {
+  transition: transform 200ms ease-out, width 200ms ease-out;
+  transform: translateZ(0);
+}
+
+/* Fix for card hover effects */
+.card-stable {
+  transition: box-shadow 150ms ease-out, transform 150ms ease-out;
+  transform: translateZ(0);
+}
+
+.card-stable:hover {
+  transform: translateY(-2px) translateZ(0);
+}
+
+/* Prevent notification flickering */
+.notification-stable {
+  transition: all 200ms ease-out;
+  transform: translateZ(0);
+}
+
+/* Fix for progress bar animations */
+.progress-stable {
+  transition: width 300ms ease-out;
+  transform: translateZ(0);
+}
+
+/* Prevent tab switching flickering */
+.tab-stable {
+  transition: all 150ms ease-out;
+  transform: translateZ(0);
+}
+
+/* Fix for skeleton loading flickering */
+.skeleton-stable {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: loading 1.5s infinite;
+}
+
+@keyframes loading {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* Global flicker prevention */
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Prevent image flickering */
+img {
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+}
+
+/* Fix for SVG icon flickering */
+svg {
+  shape-rendering: geometricPrecision;
+}

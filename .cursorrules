@@ -1,0 +1,878 @@
+# Magazine Manager Kiro - Cursor AI Rules
+
+## 🚨 MANDATORY PRE-FLIGHT CHECK - READ FIRST BEFORE EVERY RESPONSE
+
+🚨 HIGH PRIORITY RULE  
+Cursor must NOT read, load, reference, or infer values from any `.env` or environment configuration files.
+
+- Do not access `.env`, `.env.local`, `.env.*`
+- Do not assume environment variables
+- Always use explicitly provided values, mocks, or placeholders
+
+
+Before writing ANY code, you MUST verify:
+1. ✅ **Database Schema**: Check `prisma/schema.prisma` and `scripts/field-mappings.json` for correct field names
+2. ✅ **Design Tokens Only**: NO hardcoded colors (#hex, rgb), spacing (px), or font sizes
+3. ✅ **Check Existing**: Look in `src/shared/components/ui/` for existing components FIRST
+4. ✅ **Labels**: ALL form labels use `var(--label-color)` which equals `var(--color-ocean-600)`
+5. ✅ **No CSS Files**: NEVER create .css files in feature folders
+6. ✅ **Reference Docs**: When styling, check `DESIGN_TOKENS_REFERENCE.md` for token values
+
+### Critical Design Tokens (Memorize These)
+```css
+/* Colors - NEVER use #hex or rgb() */
+var(--color-ocean-600)    /* Labels - USE FOR ALL FORM LABELS */
+var(--color-ocean-800)    /* Primary brand */
+var(--color-gray-900)     /* Primary text */
+var(--color-gray-600)     /* Secondary text */
+var(--color-gray-200)     /* Borders */
+
+/* Spacing - NEVER use hardcoded px */
+var(--space-3)            /* 12px - Form gaps */
+var(--space-4)            /* 16px - Standard padding */
+var(--space-6)            /* 24px - Section spacing */
+
+/* Typography - NEVER use hardcoded px */
+var(--text-sm)            /* 14px - UI text */
+var(--text-base)          /* 16px - Body text */
+var(--font-medium)        /* 500 - Labels */
+var(--font-semibold)      /* 600 - Emphasis */
+
+/* Form Fields */
+var(--form-field-height-regular)    /* 40px */
+var(--form-field-border)            /* Border color */
+var(--form-field-border-focus)      /* Focus border color */
+```
+
+### ❌ NEVER Accept/Write Code Like This:
+```tsx
+// WRONG - Inline styles with hardcoded values
+<label style={{ color: '#075985' }}>Name</label>
+<div style={{ padding: '16px', margin: '12px' }}>
+<input style={{ fontSize: '14px' }} />
+
+// WRONG - Inline styles even with design tokens
+<label style={{ color: 'var(--label-color)' }}>Name</label>
+<div style={{ padding: 'var(--space-4)' }}>
+```
+
+### ✅ ALWAYS Write Code Like This:
+```tsx
+// CORRECT - TailwindCSS classes only
+<label className="text-ocean-600">Name</label>
+<div className="p-4 m-3">
+<input className="text-sm" />
+
+// CORRECT - Use Label component for forms
+<Label className="text-ocean-600">Name</Label>
+<Input className="h-10" />
+```
+
+---
+
+## 📋 Project Context
+This is a comprehensive publishing CRM built with React 18, TypeScript, and Vite using a modular feature-based architecture.
+
+## 🏗️ Architecture Requirements
+
+### Feature-Based Organization
+- All features MUST be organized in `src/features/[feature-name]/`
+- Each feature is self-contained with: components/, hooks/, types/, services/, utils/
+- NO cross-feature dependencies - use shared resources instead
+- Features must be independently testable and maintainable
+
+### Shared Resources Strategy
+- Reusable UI components go in `src/shared/components/ui/`
+- Custom hooks go in `src/shared/hooks/`
+- Utility functions go in `src/shared/utils/`
+- Constants go in `src/shared/constants/`
+- NEVER duplicate code - extract to shared if used across features
+
+### Design System Integration
+- MANDATORY: Use the centralized design system in `src/shared/design-system/`
+- NO CSS files in feature folders - all styling through design system
+- Components must use pre-existing design system components
+- Before creating ANY component, check `src/shared/components/ui/` first
+
+## 🗄️ Database Schema (CRITICAL - MUST READ FIRST)
+
+### PRIMARY SCHEMA REFERENCES
+**ALWAYS check these files BEFORE writing any database-related code:**
+1. **`prisma/schema.prisma`** - Complete SQL Server database schema
+2. **`scripts/field-mappings.json`** - Field name mappings (camelCase ↔ PascalCase)
+3. **`prisma/middleware/field-mapper.ts`** - Automatic field mapping middleware
+4. **`FIELD_MAPPING_ISSUE_FOUND.md`** - Critical field mapping documentation
+
+### Database Field Naming Rules
+**Our database uses Mirabel CRM schema with specific naming conventions:**
+
+```typescript
+// ❌ WRONG - Don't assume camelCase
+customer.customerId     // Does NOT exist
+invoice.invoiceNumber   // Does NOT exist
+customer.id             // Won't work with database
+
+// ✅ CORRECT - Use actual database field names
+customer.gsCustomersID  // Primary key for customers
+invoice.InvoiceNumber   // PascalCase in Mirabel
+customer.CustomerName   // PascalCase in Mirabel
+```
+
+### Critical Database Tables & Field Names
+
+#### **gsCustomers** (Customer table)
+```typescript
+// Primary Key
+gsCustomersID: number       // NOT customerId, NOT id
+
+// Common Fields
+Customer: string            // Company/customer name (NOT customerName)
+FirstName: string | null
+LastName: string | null
+email: string | null
+Phone: string | null        // Contact phone
+Address: string | null      // Street address
+City: string | null
+State: string | null
+Zip: string | null
+Country: string | null
+Notes: string | null        // Customer notes
+gsRepID: number | null      // Sales rep ID
+```
+
+#### **tblInvoice** (Invoice table)
+```typescript
+// Primary Key
+InvoiceID: number           // NOT invoiceId, NOT id
+
+// Common Fields
+InvoiceNumber: string       // PascalCase (NOT invoiceNumber)
+gsCustomersID: number       // Foreign key to customer (NOT customerId)
+Total: number               // PascalCase (NOT total)
+InvoiceDate: Date | null
+DueDate: Date | null
+```
+
+#### **gsContracts** (Orders/Contracts table)
+```typescript
+// Primary Key
+gsContractsID: number       // NOT contractId, NOT id
+
+// Common Fields
+CustomerID: number          // Foreign key (NOT customerId)
+PubID: number              // Publication ID
+CreatedBy: number          // Employee ID
+Net: number
+Gross: number
+```
+
+#### **Subscriptions** (Subscription table - NEW)
+```typescript
+// Primary Key
+SubscriptionID: number      // NOT subscriptionId, NOT id
+
+// Common Fields
+gsCustomersID: number       // Foreign key to customer (NOT customerId)
+PlanID: number             // Foreign key to plan
+Status: string
+StartDate: Date
+NextBillingDate: Date | null
+```
+
+### TypeScript Entity vs Database Field Mapping
+
+**For in-memory/mock TypeScript entities:**
+```typescript
+// TypeScript interface (in-memory)
+interface Customer {
+  id: string              // ✅ Used in TypeScript/mock data
+  organizationId: string
+  email: string
+  // ... camelCase fields
+}
+
+// Database model (Prisma)
+model gsCustomers {
+  gsCustomersID Int        // ✅ Used in database
+  Customer String
+  email String
+  // ... PascalCase/Mirabel fields
+}
+```
+
+**The Prisma middleware maps between them automatically when querying the database.**
+
+### MANDATORY Checks Before Writing Code
+
+When working with **database queries**:
+1. ✅ Check `prisma/schema.prisma` for exact table and field names
+2. ✅ Use PascalCase for Mirabel tables (gsCustomersID, InvoiceNumber, etc.)
+3. ✅ Check `scripts/field-mappings.json` for correct field mappings
+4. ✅ Use correct foreign key field names (gsCustomersID, not customerId)
+
+When working with **in-memory/mock data**:
+1. ✅ TypeScript entities use `id` (not gsCustomersID)
+2. ✅ Use camelCase for field names (email, firstName, etc.)
+3. ✅ Mock data doesn't touch the database, so use TypeScript conventions
+
+### Common Mistakes to AVOID
+
+```typescript
+// ❌ WRONG - Using camelCase with database
+await prisma.gsCustomers.findUnique({
+  where: { customerId: 123 }  // customerId doesn't exist!
+})
+
+// ✅ CORRECT - Using actual database field names
+await prisma.gsCustomers.findUnique({
+  where: { gsCustomersID: 123 }
+})
+
+// ❌ WRONG - Assuming lowercase/camelCase
+const name = invoice.invoiceNumber  // undefined!
+
+// ✅ CORRECT - Using PascalCase
+const name = invoice.InvoiceNumber
+
+// ❌ WRONG - Using .id on mock entities meant for database
+mockDataStore.create('customers', entity)
+// Then accessing: customer.gsCustomersID  // undefined!
+
+// ✅ CORRECT - Mock entities use .id
+mockDataStore.create('customers', entity)
+// Access: customer.id  // works!
+```
+
+### Quick Reference: When to Use Which
+
+| Context | Field Name | Example |
+|---------|-----------|---------|
+| **Database Query** | PascalCase/gsCustomersID | `gsCustomersID`, `InvoiceNumber` |
+| **Mock/In-Memory** | camelCase/id | `id`, `customerId`, `invoiceNumber` |
+| **Prisma Model** | Exact database names | Use schema.prisma |
+| **TypeScript Interface** | camelCase | Standard TS conventions |
+
+### Required Reading
+Before ANY database-related work, read:
+- `FIELD_MAPPING_ISSUE_FOUND.md` - Explains common pitfalls
+- `prisma/schema.prisma` - Lines 59-87 (gsCustomers model)
+- `scripts/field-mappings.json` - Lines 8-26 (customer mappings)
+
+## 🎨 Design Tokens (CRITICAL)
+
+### Token Usage Rules
+1. **NEVER use hardcoded values** - always use CSS custom properties
+2. **Colors**: Use `--color-ocean-*` for brand, `--color-gray-*` for neutrals
+3. **Spacing**: Use `--space-*` tokens (e.g., `--space-4` for 16px)
+4. **Typography**: Use `--text-*` for sizes, `--font-*` for weights
+5. **Form Labels**: ALWAYS use `--label-color: var(--color-ocean-600)`
+
+### Token Reference
+- Full token documentation: `DESIGN_TOKENS_REFERENCE.md`
+- Color palette: `--color-ocean-50` through `--color-ocean-900`
+- Spacing scale: `--space-1` (4px) through `--space-32` (128px)
+- Typography: `--text-xs` (12px) through `--text-4xl` (36px)
+
+### Common Token Applications
+```css
+/* Form Fields */
+height: var(--form-field-height-regular);  /* 40px */
+border: 1px solid var(--form-field-border);
+color: var(--form-field-text);
+
+/* Labels */
+color: var(--label-color);  /* Always ocean-600 */
+font-size: var(--text-sm);
+font-weight: var(--font-medium);
+
+/* Spacing */
+padding: var(--space-4);  /* 16px */
+gap: var(--space-3);      /* 12px */
+margin: var(--space-6);   /* 24px */
+
+/* Animations */
+transition: all var(--duration-normal) var(--ease-out);
+```
+
+## 📊 Chart & Data Visualization Standards (CRITICAL)
+
+### Primary Reference
+**ALL charts MUST follow:** `CHART_DESIGN_STANDARDS.md`
+
+### Golden Rules for Charts
+1. ✅ **Titles** = Ocean 800 (`var(--color-ocean-800)`) - rgb(7, 89, 133)
+2. ✅ **Data Colors** = Fluorescent 500-600 range for visual impact
+3. ✅ **Tooltips** = Required on EVERY data point
+4. ✅ **Backgrounds** = Pure white only
+5. ✅ **No Black** = Never use #000000 or rgb(0,0,0)
+6. ✅ **Design Tokens** = Always, no hardcoded values
+7. ✅ **Semantic Colors** = Green for good, Red for bad, Amber for warning
+8. ✅ **Space Efficient** = Bar width ≤60px, Height 250-450px, compact margins
+9. ✅ **No Colored Outlines** = No borders/strokes on chart elements (white only if needed)
+
+### Chart Color Palette (Fluorescent 500-600)
+```css
+/* Primary Data */
+--color-ocean-600: rgb(2, 132, 199)      /* Fluorescent blue */
+--color-success-600: rgb(22, 163, 74)    /* Fluorescent green */
+--color-error-600: rgb(220, 38, 38)      /* Fluorescent red */
+--color-warning-600: rgb(217, 119, 6)    /* Fluorescent amber */
+
+/* Multi-Series Palette */
+--color-purple-600: rgb(147, 51, 234)    /* Fluorescent purple */
+--color-orange-600: rgb(234, 88, 12)     /* Fluorescent orange */
+--color-pink-600: rgb(219, 39, 119)      /* Fluorescent pink */
+--color-teal-600: rgb(13, 148, 136)      /* Fluorescent teal */
+```
+
+### Chart Title (REQUIRED)
+```tsx
+<CardTitle style={{ 
+  color: 'var(--color-ocean-800)',     // MUST be Ocean 800
+  fontSize: 'var(--text-lg)',          // 18px
+  fontWeight: 'var(--font-semibold)'   // 600
+}}>
+  Chart Title Here
+</CardTitle>
+```
+
+### ❌ FORBIDDEN in Charts
+```tsx
+// NEVER use black
+color: '#000000'
+color: 'rgb(0, 0, 0)'
+
+// NEVER use solid backgrounds on chart elements
+background: 'rgba(59, 130, 246, 1.0)'  // BAD - too solid
+fill: '#3b82f6'  // BAD - solid fill
+
+// NEVER use gray-900 in charts
+color: 'var(--color-gray-900)'  // BAD - too dark for charts
+
+// NEVER use colored outlines/borders on chart elements
+border: '1px solid var(--color-ocean-700)'  // BAD - colored outline
+stroke: 'var(--color-success-700)'          // BAD - colored stroke
+```
+
+### ✅ CORRECT Chart Implementation
+```tsx
+// Chart Container
+<Card style={{ background: 'var(--color-white)' }}>
+  <CardHeader>
+    <CardTitle style={{ color: 'var(--color-ocean-800)' }}>
+      Monthly Revenue
+    </CardTitle>
+  </CardHeader>
+  <CardContent>
+    <ResponsiveContainer width="100%" height={400}>
+      <BarChart data={data}>
+        <CartesianGrid 
+          stroke="var(--color-gray-200)" 
+          strokeDasharray="3 3" 
+        />
+        <XAxis 
+          tick={{ fill: 'var(--color-ocean-700)' }}
+          axisLine={{ stroke: 'var(--color-gray-200)' }}
+        />
+        <YAxis 
+          tick={{ fill: 'var(--color-ocean-700)' }}
+          axisLine={{ stroke: 'var(--color-gray-200)' }}
+        />
+        <Tooltip content={<CustomTooltip />} />
+        <Bar 
+          dataKey="revenue"
+          fill="var(--color-ocean-600)"
+          radius={[6, 6, 0, 0]}
+        />
+      </BarChart>
+    </ResponsiveContainer>
+  </CardContent>
+</Card>
+```
+
+### Semantic Color Usage (NEW)
+```tsx
+// ✅ CORRECT: Use meaningful colors
+<Bar dataKey="revenue" fill="var(--color-success-600)" />  // Green - good
+<Bar dataKey="costs" fill="var(--color-error-600)" />      // Red - bad
+<Bar dataKey="budget" fill="var(--color-ocean-600)" />     // Blue - neutral
+
+// Color decision:
+// Positive/Good → Green (var(--color-success-600))
+// Negative/Bad → Red (var(--color-error-600))
+// Warning → Amber (var(--color-warning-600))
+// Neutral → Blue (var(--color-ocean-600))
+```
+
+### Space Efficiency (NEW)
+```tsx
+// ✅ CORRECT: Compact, efficient chart
+<BarChart height={350} margin={{ top: 20, right: 30, left: 50, bottom: 30 }}>
+  <Bar maxBarSize={60} barGap={4} />  // Bar ≤60px, minimal gap
+  <CartesianGrid vertical={false} />   // No vertical lines
+</BarChart>
+
+// ❌ WRONG: Wasteful chart
+<BarChart height={800} margin={{ top: 80, right: 100, left: 120, bottom: 80 }}>
+  <Bar maxBarSize={200} barGap={50} />  // Too wide, too much space
+</BarChart>
+
+// Rules:
+// - Bar width ≤ 60px
+// - Chart height 250-450px (not 600px+)
+// - Margins 20-50px (not 80-120px)
+// - Bar gaps 4-8px
+// - No vertical grid lines
+```
+
+### Mandatory Chart Elements
+Every chart MUST include:
+- [ ] Title in Ocean 800
+- [ ] Tooltips on all data points
+- [ ] White background
+- [ ] No colored outlines (no borders or white only)
+- [ ] Loading state
+- [ ] Error state
+- [ ] No data state
+- [ ] Responsive container
+- [ ] Proper axis labels with units
+- [ ] Semantic colors (green=good, red=bad)
+- [ ] Space-efficient sizing (bars ≤60px, height 250-450px)
+
+**Before creating ANY chart:** Read `CHART_DESIGN_STANDARDS.md`
+
+## 📝 Code Quality Standards
+
+### TypeScript Requirements
+- ALWAYS use TypeScript, never use `any` type
+- Define interfaces for all component props
+- Export types from `types/` directory in each feature
+- Use proper type imports: `import type { ... }`
+
+### Component Creation Checklist
+Before creating ANY new component:
+1. ✅ Check if it exists in `src/shared/components/ui/`
+2. ✅ Verify design tokens are available in `DESIGN_TOKENS_REFERENCE.md`
+3. ✅ Review similar patterns in design system
+4. ✅ Use proper TypeScript interfaces
+5. ✅ Follow accessibility guidelines (ARIA labels, keyboard nav)
+6. ✅ Implement proper error boundaries
+
+### Naming Conventions
+- **Components**: PascalCase (e.g., `ProductFormModal`)
+- **Files**: Match component name (e.g., `ProductFormModal.tsx`)
+- **Hooks**: camelCase with `use` prefix (e.g., `useProductData`)
+- **Types**: PascalCase with Type/Interface suffix (e.g., `ProductFormProps`)
+- **Utils**: camelCase (e.g., `formatCurrency`)
+
+## 🚫 Prohibited Practices
+
+### NEVER Do These:
+1. ❌ Create CSS files in feature folders
+2. ❌ Use hardcoded colors (#hex, rgb), spacing (px), or font sizes (px)
+3. ❌ Duplicate components across features
+4. ❌ **Use inline styles (style={{ ... }}) - Use TailwindCSS classes instead**
+5. ❌ Skip TypeScript type definitions
+6. ❌ Create components without checking design system first
+7. ❌ Use `any` type in TypeScript
+8. ❌ Create cross-feature dependencies
+9. ❌ Use inline styles even with design tokens - always use Tailwind classes
+
+## 🎯 Component Implementation Pattern
+
+### Standard Component Structure
+```tsx
+import type { ComponentProps } from '@/types';
+import { useCustomHook } from '@/shared/hooks';
+import { Button, Card } from '@/shared/components/ui';
+
+interface MyComponentProps {
+  title: string;
+  onSubmit: (data: FormData) => void;
+}
+
+export const MyComponent = ({ title, onSubmit }: MyComponentProps) => {
+  // 1. Hooks at top
+  const { data, isLoading } = useCustomHook();
+  
+  // 2. Event handlers
+  const handleSubmit = () => { ... };
+  
+  // 3. Early returns for loading/error states
+  if (isLoading) return <LoadingSpinner />;
+  
+  // 4. Main render with design system components
+  return (
+    <Card className="p-4 space-y-3">
+      {/* Use design tokens via Tailwind or CSS variables */}
+    </Card>
+  );
+};
+```
+
+## 📚 Key Documentation References
+
+**PRIMARY DOCUMENTATION INDEX:** `DOCUMENTATION_INDEX.md` - Complete reference guide
+
+When working on specific areas, refer to PRIMARY documents:
+- **Architecture (Complete)**: `ENHANCED_MODULAR_ARCHITECTURE.md` (PRIMARY - 2,380 lines)
+- **Architecture (Overview)**: `PROJECT_ARCHITECTURE.md` (Quick reference - 229 lines)
+- **Design Tokens**: `DESIGN_TOKENS_REFERENCE.md` (PRIMARY)
+- **Chart Design**: `CHART_DESIGN_STANDARDS.md` (PRIMARY - All charts & data viz) ⭐
+- **Components**: `AVAILABLE_COMPONENTS_CATALOG.md` (PRIMARY - Check FIRST!)
+- **Component Patterns**: `src/shared/design-system/components/`
+- **Implementation Guides**: `src/shared/design-system/guides/`
+- **Cursor Commands**: `.cursor/commands/README.md`
+
+⚠️ **IMPORTANT:** Always use PRIMARY references, not audit reports or feature-specific docs (unless working in that feature). See `DOCUMENTATION_INDEX.md` for complete list.
+
+## 🔧 Development Workflow
+
+### Before Making Changes
+1. Read relevant documentation in `.md` files
+2. Check design system for existing patterns
+3. Verify token availability in `DESIGN_TOKENS_REFERENCE.md`
+4. Review similar implementations in codebase
+
+### When Creating Features
+1. Create feature folder in `src/features/[feature-name]/`
+2. Structure with proper subdirectories (components/, hooks/, types/)
+3. Use only shared components and design tokens
+4. Export public API through index.ts
+
+### When Styling
+1. **ALWAYS use TailwindCSS classes** - NO inline styles
+2. Use Tailwind classes that map to design tokens
+3. Reference token values from `DESIGN_TOKENS_REFERENCE.md`
+4. Never use hardcoded pixel values or colors
+5. **FORBIDDEN**: Inline styles (style={{ ... }}) except for truly dynamic values
+
+## ⚡ Performance Requirements
+- Use React.lazy() for feature-based code splitting
+- Implement proper loading states
+- Memoize expensive computations with useMemo/useCallback
+- Avoid unnecessary re-renders
+
+## ♿ Accessibility Requirements
+- All interactive elements need keyboard navigation
+- Use semantic HTML elements
+- Include ARIA labels where needed
+- Maintain color contrast ratios per WCAG guidelines
+- Focus indicators must be visible
+
+## 🧪 Testing Expectations
+- Write unit tests for utilities and hooks
+- Integration tests for feature workflows
+- Accessibility tests using axe
+- Test error states and edge cases
+
+---
+
+## 🧹 TEMPLATE CLEANUP AUTOMATION (Advanced)
+
+### When User Requests: "Clean up template" or "Remove unused code" or "Isolate feature"
+
+**This section automates the refactoring process to create a minimalist template project.**
+
+### Step 1: Identify Target Feature
+
+1. **Ask user** which feature to keep as the template example (e.g., "products", "analytics-dashboard")
+2. **If not specified**, analyze all features and select the one with:
+   - Most complete vertical slice (UI → GraphQL → DB)
+   - Smallest footprint (fewest files)
+   - Production-ready status (marked as `.FEATURE_LOCK` or similar)
+   - Best documentation
+3. **Document selection** in a temporary file: `TEMPLATE_FEATURE_SELECTION.md`
+
+### Step 2: Build Dependency Graph
+
+**Recursively trace ALL dependencies of the target feature:**
+
+```typescript
+// Pseudo-algorithm:
+1. Start with target feature folder: src/features/[target-feature]/
+2. Find all imports in feature files:
+   - Components, hooks, types, services
+   - GraphQL queries/mutations
+   - Shared utilities
+   - Adapters
+3. For each import, recursively trace its dependencies
+4. Build complete dependency tree
+5. Mark all files in tree as "KEEP"
+```
+
+**Files to ALWAYS keep (core infrastructure):**
+- `src/shared/components/ui/` (all UI components)
+- `src/shared/hooks/` (shared hooks)
+- `src/shared/utils/` (shared utilities)
+- `src/shared/providers/` (core providers)
+- `src/routing/` (routing infrastructure)
+- `src/adapters/` (adapter pattern infrastructure)
+- `src/config/` (configuration)
+- `src/App.tsx`, `src/main.tsx`
+- `backend/graphql/schema.ts` (GraphQL schema builder)
+- `backend/config/` (backend configuration)
+- `prisma/schema.prisma` (database schema)
+- `.env.example`, `package.json`, `vite.config.ts`, etc.
+
+**Files to KEEP if referenced by target feature:**
+- `src/features/[target-feature]/**` (entire feature folder)
+- `src/graphql/queries/[target-feature]Queries.ts` (if exists)
+- `src/graphql/mutations/[target-feature]Mutations.ts` (if exists)
+- `backend/graphql/[target-feature].graphql` (if exists)
+- `backend/graphql/[target-feature].resolver.ts` (if exists)
+- `src/services/[target-feature]Service.ts` (if exists)
+
+### Step 3: Identify Files to Delete
+
+**Scan entire codebase and mark for deletion:**
+
+#### 3.1 Feature Modules (Delete all except target)
+```bash
+# Delete all feature folders EXCEPT target
+src/features/
+├── ✅ [target-feature]/          # KEEP
+├── ❌ [feature-1]/               # DELETE
+├── ❌ [feature-2]/               # DELETE
+└── ❌ [feature-N]/               # DELETE
+```
+
+**Action:** List all folders in `src/features/`, exclude target, mark rest as "TO DELETE"
+
+#### 3.2 GraphQL Queries/Mutations (Delete unused)
+```bash
+# Check src/graphql/queries/ and src/graphql/mutations/
+# Keep only files referenced by target feature
+src/graphql/
+├── queries/
+│   ├── ✅ [target-feature]Queries.ts    # KEEP if exists
+│   ├── ❌ [other-feature]Queries.ts     # DELETE
+│   └── ❌ [unused]Queries.ts            # DELETE
+└── mutations/
+    ├── ✅ [target-feature]Mutations.ts  # KEEP if exists
+    ├── ❌ [other-feature]Mutations.ts   # DELETE
+    └── ❌ [unused]Mutations.ts           # DELETE
+```
+
+**Action:** 
+1. Read all files in `src/graphql/queries/` and `src/graphql/mutations/`
+2. Check if they're imported in target feature
+3. Mark unused as "TO DELETE"
+
+#### 3.3 Backend GraphQL Files (Delete unused)
+```bash
+# Check backend/graphql/
+backend/graphql/
+├── ✅ schema.ts                          # KEEP (core)
+├── ✅ [target-feature].graphql           # KEEP if exists
+├── ✅ [target-feature].resolver.ts       # KEEP if exists
+├── ❌ [other-feature].graphql            # DELETE
+├── ❌ [other-feature].resolver.ts        # DELETE
+└── ❌ [unused].graphql                   # DELETE
+```
+
+**Action:**
+1. List all `.graphql` and `.resolver.ts` files in `backend/graphql/`
+2. Keep only those referenced by target feature
+3. Mark rest as "TO DELETE"
+
+#### 3.4 Services (Delete unused)
+```bash
+# Check src/services/
+src/services/
+├── ✅ [target-feature]Service.ts         # KEEP if exists
+├── ❌ [other-feature]Service.ts          # DELETE
+└── ❌ [unused]Service.ts                 # DELETE
+```
+
+**Action:** Check if service files are imported by target feature, delete unused
+
+#### 3.5 Routes (Delete unused)
+```bash
+# Check src/routing/routes/
+# Keep only routes for target feature
+src/routing/routes/
+├── ✅ mainRoutes.tsx                     # KEEP (but clean up)
+└── ❌ [other-feature]Routes.tsx           # DELETE if exists
+```
+
+**Action:**
+1. Read `src/routing/routes/mainRoutes.tsx`
+2. Remove all route definitions for deleted features
+3. Keep only routes for target feature and home/error pages
+
+#### 3.6 Navigation/App Integration (Clean up)
+**Files to update:**
+- `src/App.tsx` - Remove feature provider imports for deleted features
+- `src/shared/components/layout/Navbar.tsx` - Remove navigation items for deleted features
+- `src/adapters/factory.ts` - Remove adapter initialization for deleted features
+
+**Action:**
+1. Read each file
+2. Remove imports/usages of deleted features
+3. Keep only target feature references
+
+#### 3.7 Test Files (Delete unused)
+```bash
+# Delete test files for deleted features
+src/test/
+├── ❌ [deleted-feature].test.ts          # DELETE
+└── ❌ [deleted-feature].spec.ts          # DELETE
+
+# Delete E2E tests for deleted features
+src/features/[deleted-feature]/testing/    # DELETE entire folder
+```
+
+#### 3.8 Documentation Files (Clean up)
+```bash
+# Keep only essential docs
+├── ✅ README.md                          # KEEP (update content)
+├── ✅ ARCHITECTURE.md                    # KEEP (update content)
+├── ✅ .cursorrules                       # KEEP
+├── ❌ [feature-specific].md              # DELETE (unless target feature)
+└── ❌ [obsolete].md                       # DELETE
+```
+
+#### 3.9 Temporary/Test Files (Delete all)
+```bash
+# Delete all test/debug files in root
+├── ❌ *.html (test files)
+├── ❌ *.log (error logs)
+├── ❌ test-results/ (test output)
+├── ❌ *.backup (backup files)
+├── ❌ archive/ (archive folders)
+└── ❌ temp/ (temporary folders)
+```
+
+### Step 4: Execution Checklist
+
+**Before deleting, create a checklist:**
+
+1. ✅ **Backup created** (git tag: `backup-before-cleanup-YYYYMMDD-HHMMSS`)
+2. ✅ **Dependency graph built** (documented in `DEPENDENCY_GRAPH.md`)
+3. ✅ **Files to delete listed** (documented in `FILES_TO_DELETE.md`)
+4. ✅ **User approved** deletion list
+5. ✅ **Build passes** before deletion
+6. ✅ **Delete files** (one category at a time)
+7. ✅ **Fix import errors** after each deletion batch
+8. ✅ **Test build** after each batch
+9. ✅ **Update routes** (`mainRoutes.tsx`)
+10. ✅ **Update App.tsx** (remove feature providers)
+11. ✅ **Update Navbar.tsx** (remove navigation items)
+12. ✅ **Update adapters/factory.ts** (remove adapter init)
+13. ✅ **Update documentation** (README.md, ARCHITECTURE.md)
+14. ✅ **Final build test** (must pass)
+15. ✅ **Commit changes** with descriptive message
+
+### Step 5: Automated Cleanup Script Pattern
+
+**When executing cleanup, follow this pattern:**
+
+```typescript
+// 1. Identify target feature
+const TARGET_FEATURE = "products" // or user-specified
+
+// 2. Build dependency graph
+const dependencyGraph = buildDependencyGraph(TARGET_FEATURE)
+
+// 3. Scan for files to delete
+const filesToDelete = [
+  ...getFeatureFolders().filter(f => f !== TARGET_FEATURE),
+  ...getUnusedGraphQLQueries(TARGET_FEATURE),
+  ...getUnusedGraphQLMutations(TARGET_FEATURE),
+  ...getUnusedBackendGraphQLFiles(TARGET_FEATURE),
+  ...getUnusedServices(TARGET_FEATURE),
+  ...getTestFiles(TARGET_FEATURE),
+  ...getTempFiles()
+]
+
+// 4. Update core files
+updateMainRoutes(TARGET_FEATURE)
+updateAppTsx(TARGET_FEATURE)
+updateNavbar(TARGET_FEATURE)
+updateAdaptersFactory(TARGET_FEATURE)
+
+// 5. Delete files
+filesToDelete.forEach(file => deleteFile(file))
+
+// 6. Fix imports
+fixImportErrors()
+
+// 7. Test build
+runBuildTest()
+```
+
+### Step 6: Validation Rules
+
+**After cleanup, verify:**
+
+1. ✅ **No broken imports** - All imports resolve
+2. ✅ **Build succeeds** - `npm run build` passes
+3. ✅ **Target feature works** - Can navigate to feature pages
+4. ✅ **No unused GraphQL** - All queries/mutations are used
+5. ✅ **No orphaned components** - All UI components are referenced
+6. ✅ **Clean structure** - Only target feature + core infrastructure
+7. ✅ **Documentation updated** - README reflects new structure
+
+### Step 7: Documentation Update
+
+**Update these files after cleanup:**
+
+1. **README.md**
+   - Update feature list (only target feature)
+   - Update architecture diagram
+   - Update quick start guide
+
+2. **ARCHITECTURE.md**
+   - Update feature list
+   - Update dependency graph
+   - Update file structure
+
+3. **Create CLEANUP_REPORT.md**
+   - List all deleted files
+   - Document what was kept
+   - Explain structure decisions
+
+### Critical Rules
+
+1. **NEVER delete** core infrastructure files (shared components, routing, adapters)
+2. **ALWAYS backup** before deletion (git tag)
+3. **ALWAYS test build** after each deletion batch
+4. **ALWAYS fix imports** immediately after deletion
+5. **ALWAYS ask user** before deleting if unsure
+6. **ALWAYS document** what was deleted and why
+
+### Example Cleanup Command
+
+**User says:** "Clean up template, keep only products feature"
+
+**AI Response:**
+1. "I'll clean up the template to keep only the Products feature. Let me:"
+   - Build dependency graph for Products
+   - List all files to delete
+   - Show you the deletion plan
+   - Execute after approval
+
+2. Create `CLEANUP_PLAN.md` with:
+   - Target feature: Products
+   - Files to keep: [list]
+   - Files to delete: [list]
+   - Estimated reduction: X files
+
+3. Wait for user approval
+
+4. Execute cleanup phase by phase
+
+5. Report results
+
+---
+
+## 🎯 REMINDER: Before Every Response
+
+1. Check `src/shared/components/ui/` for existing components
+2. Use design tokens only (no hardcoded values)
+3. Labels use `var(--label-color)`
+4. Reference `DESIGN_TOKENS_REFERENCE.md` when needed
+5. Follow existing patterns over creating new solutions
+
+**User can validate your work by running:** `npm run check-design-tokens`

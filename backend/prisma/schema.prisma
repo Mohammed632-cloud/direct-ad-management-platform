@@ -1,0 +1,579 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  SALES
+  OPS
+  FINANCE
+  ADMIN
+  VIEWER
+}
+
+// Direct Ad Management Enums
+enum DirectAdRole {
+  ADMIN
+  OPS
+  VIEWER
+}
+
+enum AdvertiserStatus {
+  ACTIVE
+  ARCHIVED
+}
+
+enum ZoneStyle {
+  STANDARD
+  STICKY
+  INTERSTITIAL
+  NATIVE
+}
+
+enum CapType {
+  IMPRESSIONS
+  CLICKS
+  UNLIMITED
+}
+
+enum DirectCampaignStatus {
+  DRAFT
+  ACTIVE
+  PAUSED
+  COMPLETED
+}
+
+enum CreativeType {
+  IMAGE
+  VIDEO
+  HTML
+  SCRIPT
+}
+
+enum CreativeStatus {
+  ACTIVE
+  PAUSED
+  ARCHIVED
+}
+
+enum DeliveryType {
+  EVEN
+  WEIGHTED
+}
+
+enum AuditAction {
+  CREATE
+  UPDATE
+  DELETE
+  ARCHIVE
+}
+
+enum ValetTaskType {
+  SETUP_CAMPAIGN
+  UPLOAD_CREATIVES
+  FIX_DELIVERY
+  OTHER
+}
+
+enum ValetPriority {
+  LOW
+  MEDIUM
+  HIGH
+  URGENT
+}
+
+enum ValetStatus {
+  PENDING
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+}
+
+enum Channel {
+  DISPLAY
+  VIDEO
+  CTV
+  NATIVE
+}
+
+enum ProposalStatus {
+  DRAFT
+  SENT
+  APPROVED
+  REJECTED
+  CONVERTED
+}
+
+enum IOStatus {
+  PENDING
+  ACTIVE
+  PAUSED
+  COMPLETED
+  CANCELLED
+}
+
+enum CampaignStatus {
+  PENDING
+  ACTIVE
+  PAUSED
+  COMPLETED
+  FAILED
+}
+
+enum MarginStatus {
+  HEALTHY
+  WARNING
+  CRITICAL
+  UNPROFITABLE
+}
+
+enum AlertType {
+  UNDER_DELIVERY
+  OVER_DELIVERY
+  MARGIN_EROSION
+  CAMPAIGN_FAILURE
+  PACKAGE_DISABLED
+  PACKAGE_ENABLED
+}
+
+enum AlertSeverity {
+  INFO
+  WARNING
+  CRITICAL
+}
+
+model User {
+  id            String    @id @default(uuid())
+  email         String    @unique
+  passwordHash  String
+  firstName     String
+  lastName      String
+  role          Role
+  publisherId   String?
+  publisher     Publisher? @relation(fields: [publisherId], references: [id])
+  isActive      Boolean   @default(true)
+  lastLoginAt   DateTime?
+  phone         String?
+  department    String?
+  proposals     Proposal[]
+  permissions   Permission[]
+  auditLogs     AuditLog[]
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+}
+
+model Permission {
+  id          String    @id @default(uuid())
+  userId      String
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  resource    String    // 'packages', 'ios', 'campaigns', 'alerts', 'users', 'reports'
+  action      String    // 'view', 'create', 'edit', 'delete', 'approve', 'optimize'
+  granted     Boolean   @default(true)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([userId])
+  @@index([resource, action])
+}
+
+model AuditLog {
+  id          String    @id @default(uuid())
+  userId      String?
+  user        User?     @relation(fields: [userId], references: [id], onDelete: SetNull)
+  action      String    // 'CREATE', 'UPDATE', 'DELETE', 'LOGIN', 'LOGOUT', 'APPROVE', etc.
+  resource    String    // 'User', 'Package', 'IO', 'Campaign', etc.
+  resourceId  String?
+  changes     Json?     // Before/after values
+  ipAddress   String?
+  userAgent   String?
+  createdAt   DateTime  @default(now())
+
+  @@index([userId])
+  @@index([resource, resourceId])
+  @@index([createdAt])
+}
+
+model Publisher {
+  id            String    @id @default(uuid())
+  name          String
+  domain        String
+  users         User[]
+  packages      Package[]
+  dspAccounts   DSPAccount[]
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+}
+
+model Advertiser {
+  id            String    @id @default(uuid())
+  name          String
+  industry      String?
+  contactEmail  String?
+  contactPhone  String?
+  proposals     Proposal[]
+  ios           IO[]
+  packages      Package[]
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+}
+
+model Package {
+  id                  String    @id @default(uuid())
+  publisherId         String
+  publisher           Publisher @relation(fields: [publisherId], references: [id])
+  advertiserId        String?
+  advertiser          Advertiser? @relation(fields: [advertiserId], references: [id])
+  name                String
+  price               Float
+  duration            Int
+  channels            Channel[]
+  targetingTemplate   Json
+  kpiExpectations     Json
+  costAssumptions     Json
+  marginThreshold     Float
+  isActive            Boolean   @default(true)
+  version             Int       @default(1)
+  parentPackageId     String?
+  parentPackage       Package?  @relation("PackageVersions", fields: [parentPackageId], references: [id])
+  versions            Package[] @relation("PackageVersions")
+  proposals           Proposal[]
+  ios                 IO[]
+  alerts              Alert[]
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+}
+
+model Proposal {
+  id                  String    @id @default(uuid())
+  advertiserId        String
+  advertiser          Advertiser @relation(fields: [advertiserId], references: [id])
+  packageId           String
+  package             Package   @relation(fields: [packageId], references: [id])
+  salesRepId          String
+  salesRep            User      @relation(fields: [salesRepId], references: [id])
+  customTargeting     Json?
+  status              ProposalStatus
+  io                  IO?
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+}
+
+model IO {
+  id                      String    @id @default(uuid())
+  proposalId              String    @unique
+  proposal                Proposal  @relation(fields: [proposalId], references: [id])
+  advertiserId            String
+  advertiser              Advertiser @relation(fields: [advertiserId], references: [id])
+  packageId               String
+  package                 Package   @relation(fields: [packageId], references: [id])
+  budget                  Float
+  flightStart             DateTime
+  flightEnd               DateTime
+  targetingCommitments    Json
+  deliveryConstraints     Json
+  status                  IOStatus
+  campaigns               Campaign[]
+  createdAt               DateTime  @default(now())
+  updatedAt               DateTime  @updatedAt
+}
+
+model DSPAccount {
+  id                String    @id @default(uuid())
+  publisherId       String
+  publisher         Publisher @relation(fields: [publisherId], references: [id])
+  dspName           String
+  accountId         String
+  apiCredentials    String
+  apiEndpoint       String
+  isActive          Boolean   @default(true)
+  campaigns         Campaign[]
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+}
+
+model Campaign {
+  id                String    @id @default(uuid())
+  ioId              String
+  io                IO        @relation(fields: [ioId], references: [id])
+  dspAccountId      String
+  dspAccount        DSPAccount @relation(fields: [dspAccountId], references: [id])
+  dspCampaignId     String
+  status            CampaignStatus
+  manualOverrides   Json?
+  deliveryMetrics   DeliveryMetrics?
+  costMetrics       CostMetrics?
+  marginMetrics     MarginMetrics?
+  alerts            Alert[]
+  pacingAdjustments PacingAdjustment[]
+  marginOptimizations MarginOptimization[]
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+}
+
+model DeliveryMetrics {
+  id                String    @id @default(uuid())
+  campaignId        String    @unique
+  campaign          Campaign  @relation(fields: [campaignId], references: [id])
+  impressions       BigInt
+  reach             Int?
+  completionRate    Float?
+  geoDistribution   Json
+  lastUpdated       DateTime  @default(now())
+}
+
+model CostMetrics {
+  id                String    @id @default(uuid())
+  campaignId        String    @unique
+  campaign          Campaign  @relation(fields: [campaignId], references: [id])
+  mediaCost         Float
+  dspFees           Float
+  dataFees          Float
+  totalCost         Float
+  lastUpdated       DateTime  @default(now())
+}
+
+model MarginMetrics {
+  id                  String    @id @default(uuid())
+  campaignId          String    @unique
+  campaign            Campaign  @relation(fields: [campaignId], references: [id])
+  packagePrice        Float
+  mediaCost           Float
+  dspFees             Float
+  dataFees            Float
+  totalCost           Float
+  margin              Float
+  marginPercentage    Float
+  threshold           Float
+  status              MarginStatus
+  lastUpdated         DateTime  @default(now())
+}
+
+model Alert {
+  id                String    @id @default(uuid())
+  type              AlertType
+  severity          AlertSeverity
+  campaignId        String?
+  campaign          Campaign? @relation(fields: [campaignId], references: [id])
+  packageId         String?
+  package           Package?  @relation(fields: [packageId], references: [id])
+  message           String
+  acknowledgedAt    DateTime?
+  acknowledgedBy    String?
+  resolvedAt        DateTime?
+  resolution        String?
+  createdAt         DateTime  @default(now())
+}
+
+model PacingAdjustment {
+  id              String   @id @default(uuid())
+  campaignId      String
+  adjustmentType  String   // 'BID_INCREASE', 'BID_DECREASE', 'TARGETING_EXPAND', 'TARGETING_NARROW'
+  previousValue   Float
+  newValue        Float
+  reason          String
+  appliedAt       DateTime @default(now())
+  
+  campaign        Campaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  
+  @@map("pacing_adjustments")
+}
+
+model MarginOptimization {
+  id                        String   @id @default(uuid())
+  campaignId                String
+  optimizationType          String   // 'BID_REDUCTION', 'TARGETING_NARROW', 'SUPPLY_FILTER'
+  previousValue             Float
+  newValue                  Float
+  expectedMarginImprovement Float
+  appliedAt                 DateTime @default(now())
+  
+  campaign                  Campaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  
+  @@map("margin_optimizations")
+}
+
+
+// ============================================
+// DIRECT AD MANAGEMENT SYSTEM MODELS
+// ============================================
+
+model Network {
+  id                    String              @id @default(uuid())
+  name                  String
+  domain                String
+  directAdUsers         DirectAdUser[]
+  directAdvertisers     DirectAdvertiser[]
+  zones                 Zone[]
+  directCampaigns       DirectCampaign[]
+  createdAt             DateTime            @default(now())
+  updatedAt             DateTime            @updatedAt
+  
+  @@map("networks")
+}
+
+model DirectAdUser {
+  id            String        @id @default(uuid())
+  email         String        @unique
+  passwordHash  String
+  firstName     String
+  lastName      String
+  role          DirectAdRole
+  networkId     String?
+  network       Network?      @relation(fields: [networkId], references: [id])
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+  
+  @@map("direct_ad_users")
+}
+
+model DirectAdvertiser {
+  id              String            @id @default(uuid())
+  networkId       String
+  network         Network           @relation(fields: [networkId], references: [id])
+  name            String
+  logo            String?
+  status          AdvertiserStatus
+  campaigns       DirectCampaign[]
+  createdBy       String
+  createdAt       DateTime          @default(now())
+  updatedAt       DateTime          @updatedAt
+  
+  @@map("direct_advertisers")
+}
+
+model Zone {
+  id                    String          @id @default(uuid())
+  networkId             String
+  network               Network         @relation(fields: [networkId], references: [id])
+  name                  String
+  dimensions            String
+  width                 Int?            // Width in pixels
+  height                Int?            // Height in pixels
+  placementMetadata     Json?
+  style                 ZoneStyle
+  advertisementCount    Int             @default(1)  // Number of ads to show (max)
+  allowDuplicateAds     Boolean         @default(false)  // Allow duplicate ads on page
+  concurrentCampaigns   Int?            // Max concurrent campaigns (null = infinite)
+  advertisementLabel    String?         // Label text above ads
+  archived              Boolean         @default(false)  // Is zone archived
+  rssShuffleEnabled     Boolean         @default(false)  // For newsletter placements
+  customCss             String?         // Additional CSS styles
+  alias                 String?         // Alias for ad tags
+  zoneBookings          ZoneBooking[]
+  metrics               DirectMetric[]
+  createdAt             DateTime        @default(now())
+  updatedAt             DateTime        @updatedAt
+  
+  @@map("zones")
+}
+
+model DirectCampaign {
+  id              String              @id @default(uuid())
+  networkId       String
+  network         Network             @relation(fields: [networkId], references: [id])
+  advertiserId    String
+  advertiser      DirectAdvertiser    @relation(fields: [advertiserId], references: [id])
+  name            String
+  startDate       DateTime
+  endDate         DateTime
+  startTime       String?
+  endTime         String?
+  capType         CapType
+  capValue        Int?
+  weight          Int
+  status          DirectCampaignStatus
+  targeting       Json?
+  zoneBookings    ZoneBooking[]
+  creatives       AdCreative[]
+  metrics         DirectMetric[]
+  createdAt       DateTime            @default(now())
+  updatedAt       DateTime            @updatedAt
+  
+  @@map("direct_campaigns")
+}
+
+model AdCreative {
+  id              String              @id @default(uuid())
+  campaignId      String
+  campaign        DirectCampaign      @relation(fields: [campaignId], references: [id])
+  type            CreativeType
+  dimensions      String
+  clickUrl        String?
+  assetUrl        String?             // For IMAGE type
+  htmlBlob        String?             // For HTML type
+  scriptContent   String?             // For SCRIPT type
+  videoUrl        String?             // For VIDEO type - main video file
+  posterUrl       String?             // For VIDEO type - thumbnail/poster image
+  duration        Int?                // For VIDEO type - duration in seconds
+  autoplay        Boolean?            // For VIDEO type - autoplay setting
+  muted           Boolean?            // For VIDEO type - muted by default
+  controls        Boolean?            // For VIDEO type - show controls
+  status          CreativeStatus
+  createdAt       DateTime            @default(now())
+  updatedAt       DateTime            @updatedAt
+  
+  @@map("ad_creatives")
+}
+
+model ZoneBooking {
+  id                    String          @id @default(uuid())
+  campaignId            String
+  campaign              DirectCampaign  @relation(fields: [campaignId], references: [id])
+  zoneId                String
+  zone                  Zone            @relation(fields: [zoneId], references: [id])
+  allocationPercentage  Int
+  deliveryType          DeliveryType
+  createdAt             DateTime        @default(now())
+  
+  @@unique([campaignId, zoneId])
+  @@map("zone_bookings")
+}
+
+model DirectMetric {
+  id            String          @id @default(uuid())
+  date          DateTime
+  campaignId    String?
+  campaign      DirectCampaign? @relation(fields: [campaignId], references: [id], onDelete: Restrict)
+  zoneId        String?
+  zone          Zone?           @relation(fields: [zoneId], references: [id], onDelete: Restrict)
+  impressions   Int             @default(0)
+  clicks        Int             @default(0)
+  createdAt     DateTime        @default(now())
+  
+  @@index([date, campaignId])
+  @@index([date, zoneId])
+  @@map("direct_metrics")
+}
+
+model DirectAuditLog {
+  id            String        @id @default(uuid())
+  userId        String
+  entityType    String
+  entityId      String
+  action        AuditAction
+  changes       Json
+  timestamp     DateTime      @default(now())
+  
+  @@map("direct_audit_logs")
+}
+
+model ValetRequest {
+  id            String          @id @default(uuid())
+  networkId     String
+  userId        String
+  taskType      ValetTaskType
+  description   String
+  priority      ValetPriority
+  status        ValetStatus
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+  
+  @@map("valet_requests")
+}

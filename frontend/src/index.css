@@ -1,0 +1,6 @@
+/* Import design tokens first - must be before Tailwind directives */
+@import './shared/design-system/tokens/index.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;

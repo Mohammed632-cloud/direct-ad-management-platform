@@ -1,0 +1,241 @@
+/**
+ * MASTER TYPOGRAPHY STYLES - SINGLE SOURCE OF TRUTH
+ * 
+ * This file contains ALL approved text styles for the application.
+ * Components MUST use these classes instead of arbitrary Tailwind classes.
+ * 
+ * Import order: This file should be imported AFTER design tokens
+ */
+
+/* Import design tokens */
+@import './tokens/typography.css';
+@import './tokens/colors.css';
+
+/* === TABLE TYPOGRAPHY === */
+.table-header-text {
+  font-size: var(--table-header-size);      /* 14px */
+  font-weight: var(--table-header-weight);  /* 500 - medium */
+  color: var(--text-secondary);             /* gray-700 */
+  line-height: var(--leading-normal);
+}
+
+.table-primary-text {
+  font-size: var(--table-cell-size);        /* 14px */
+  font-weight: var(--font-semibold);        /* 600 */
+  color: var(--color-ocean-800);            /* Ocean blue - brand color */
+  line-height: var(--leading-normal);
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.table-secondary-text {
+  font-size: var(--text-helper);            /* 12px */
+  font-weight: var(--font-normal);          /* 400 */
+  color: var(--text-secondary);             /* gray-600 */
+  line-height: var(--leading-normal);
+}
+
+.table-data-text {
+  font-size: var(--table-cell-size);        /* 14px */
+  font-weight: var(--table-cell-weight);    /* 400 - normal */
+  color: var(--text-secondary);             /* gray-700 */
+  line-height: var(--leading-normal);
+}
+
+/* === FORM TYPOGRAPHY === */
+.form-label {
+  font-size: var(--label-text-size);        /* 14px */
+  font-weight: var(--label-font-weight);    /* 500 - medium */
+  color: var(--label-color);                /* Ocean blue 600 - REQUIRED */
+  line-height: var(--leading-normal);
+}
+
+.form-input-text {
+  font-size: var(--input-text-size);        /* 14px */
+  font-weight: var(--font-normal);          /* 400 */
+  color: var(--text-primary);               /* gray-900 */
+  line-height: var(--leading-normal);
+}
+
+.form-helper-text {
+  font-size: var(--helper-text-size);       /* 12px */
+  font-weight: var(--font-normal);          /* 400 */
+  color: var(--text-tertiary);              /* gray-500 */
+  line-height: var(--leading-normal);
+}
+
+/* === UI TYPOGRAPHY === */
+.page-heading {
+  font-size: var(--text-heading-lg);        /* 20px */
+  font-weight: var(--font-semibold);        /* 600 */
+  color: var(--text-primary);               /* gray-900 */
+  line-height: var(--leading-tight);
+}
+
+.section-heading {
+  font-size: var(--text-heading-md);        /* 18px */
+  font-weight: var(--font-semibold);        /* 600 */
+  color: var(--text-primary);               /* gray-900 */
+  line-height: var(--leading-tight);
+}
+
+.subsection-heading {
+  font-size: var(--text-heading-sm);        /* 16px */
+  font-weight: var(--font-semibold);        /* 600 */
+  color: var(--text-primary);               /* gray-900 */
+  line-height: var(--leading-tight);
+}
+
+.body-text {
+  font-size: var(--text-body-base);         /* 16px */
+  font-weight: var(--font-normal);          /* 400 */
+  color: var(--text-secondary);             /* gray-700 */
+  line-height: var(--leading-normal);
+}
+
+.ui-text {
+  font-size: var(--text-ui-base);           /* 14px */
+  font-weight: var(--font-normal);          /* 400 */
+  color: var(--text-primary);               /* gray-900 */
+  line-height: var(--leading-normal);
+}
+
+.ui-text-small {
+  font-size: var(--text-ui-xs);             /* 12px */
+  font-weight: var(--font-normal);          /* 400 */
+  color: var(--text-tertiary);              /* gray-500 */
+  line-height: var(--leading-normal);
+}
+
+/* === BUTTON TYPOGRAPHY === */
+.button-text {
+  font-size: var(--button-text-md);         /* 14px */
+  font-weight: var(--button-font-weight);   /* 500 - medium */
+  line-height: var(--leading-normal);
+}
+
+.button-text-small {
+  font-size: var(--button-text-sm);         /* 14px */
+  font-weight: var(--button-font-weight);   /* 500 - medium */
+  line-height: var(--leading-normal);
+}
+
+.button-text-large {
+  font-size: var(--button-text-lg);         /* 16px */
+  font-weight: var(--button-font-weight);   /* 500 - medium */
+  line-height: var(--leading-normal);
+}
+
+/* === BADGE/TAG TYPOGRAPHY === */
+.badge-text {
+  font-size: var(--badge-text-size);        /* 12px */
+  font-weight: var(--badge-font-weight);    /* 500 - medium */
+  line-height: 1;
+}
+
+/* === NAVIGATION TYPOGRAPHY === */
+.nav-text {
+  font-size: var(--nav-text-size);          /* 14px */
+  font-weight: var(--nav-font-weight);      /* 500 - medium */
+  line-height: var(--leading-normal);
+}
+
+/* === TOOLTIP TYPOGRAPHY === */
+.tooltip-text {
+  font-size: var(--tooltip-text-size);      /* 14px */
+  font-weight: var(--font-normal);          /* 400 */
+  line-height: var(--tooltip-line-height);  /* tight */
+}
+
+/* === LINK TYPOGRAPHY === */
+.link-text {
+  color: var(--text-link);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  transition: all 0.2s ease;
+}
+
+.link-text:hover {
+  color: var(--text-link-hover);
+  text-decoration-color: currentColor;
+}
+
+/* === STATUS/STATE TYPOGRAPHY === */
+.success-text {
+  color: var(--text-success);
+  font-weight: var(--font-medium);
+}
+
+.warning-text {
+  color: var(--text-warning);
+  font-weight: var(--font-medium);
+}
+
+.error-text {
+  color: var(--text-error);
+  font-weight: var(--font-medium);
+}
+
+.info-text {
+  color: var(--text-info);
+  font-weight: var(--font-medium);
+}
+
+/* === UTILITY CLASSES === */
+.text-truncate {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.text-wrap {
+  white-space: normal;
+  word-wrap: break-word;
+}
+
+.text-nowrap {
+  white-space: nowrap;
+}
+
+/* === RESPONSIVE TYPOGRAPHY === */
+@media (max-width: 640px) {
+  .page-heading {
+    font-size: var(--text-heading-md);      /* Smaller on mobile */
+  }
+  
+  .section-heading {
+    font-size: var(--text-heading-sm);      /* Smaller on mobile */
+  }
+  
+  .body-text {
+    font-size: var(--text-ui-base);         /* Smaller on mobile */
+  }
+}
+
+/* === DARK MODE SUPPORT === */
+@media (prefers-color-scheme: dark) {
+  .table-primary-text {
+    color: var(--color-ocean-400);          /* Lighter ocean blue for dark mode */
+  }
+  
+  .form-label {
+    color: var(--color-ocean-400);          /* Lighter ocean blue for dark mode */
+  }
+}
+
+/* === PRINT STYLES === */
+@media print {
+  .table-primary-text,
+  .section-heading,
+  .page-heading {
+    color: black !important;               /* Ensure readability in print */
+  }
+  
+  .link-text {
+    text-decoration: underline;
+    color: black !important;
+  }
+}

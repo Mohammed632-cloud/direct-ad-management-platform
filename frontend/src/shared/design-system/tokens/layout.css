@@ -1,0 +1,59 @@
+/**
+ * Layout Design Tokens
+ * Container widths, borders, and component sizes
+ */
+
+:root {
+  /* Container Widths */
+  --container-xs: 480px;
+  --container-sm: 640px;
+  --container-md: 768px;
+  --container-lg: 1024px;
+  --container-xl: 1280px;
+  --container-2xl: 1536px;
+  
+  /* Portal-specific containers */
+  --container-portal-sm: 600px;
+  --container-portal-md: 800px;
+  --container-portal-lg: 1200px;
+  --container-portal-xl: 1400px;
+  
+  /* Border Widths */
+  --border-width: 1px;
+  --border-width-thick: 2px;
+  --border-width-accent: 4px;
+  
+  /* Component Sizes */
+  --toggle-width: 44px;
+  --toggle-height: 24px;
+  --toggle-knob-size: 20px;
+  --toggle-knob-offset: 2px;
+  --icon-button-size: 32px;
+  --icon-button-lg: 40px;
+  --button-min-width: 80px;
+  --card-min-width: 280px;
+  
+  /* Grid Columns */
+  --grid-auto-fit-card: repeat(auto-fit, minmax(var(--card-min-width), 1fr));
+  
+  /* Sidebar Widths (Phase 7 additions) */
+  --sidebar-width: 250px;
+  --sidebar-width-sm: 150px;
+  --sidebar-width-md: 200px;
+  
+  /* Content Widths */
+  --content-max-width: 800px;
+  --content-max-width-lg: 1000px;
+  
+  /* Modal Widths */
+  --modal-width-sm: 400px;
+  --modal-width-md: 500px;
+  --modal-width-lg: 800px;
+  --overlay-bg: rgba(0, 0, 0, 0.5);
+  
+  /* Calendar-specific */
+  --calendar-cell-height: 100px;
+  
+  /* Card-specific */
+  --card-thumbnail-height: 120px;
+}

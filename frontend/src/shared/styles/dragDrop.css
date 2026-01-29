@@ -1,0 +1,374 @@
+/**
+ * Drag and Drop Visual Feedback Styles
+ * Used by the ColumnSelector component for enhanced drag-and-drop experience
+ */
+
+/* Drag state styles */
+.dragging {
+  opacity: 0.5;
+  transform: scale(0.95);
+  transition: all 0.2s ease;
+  cursor: grabbing !important;
+}
+
+/* Drop zone styles */
+.drop-zone-active {
+  position: relative;
+  transition: all 0.2s ease;
+}
+
+.drop-zone-valid {
+  background-color: rgba(59, 130, 246, 0.1) !important;
+  border-color: #3b82f6 !important;
+  border-width: 2px !important;
+  border-style: dashed !important;
+}
+
+.drop-zone-invalid {
+  background-color: rgba(239, 68, 68, 0.1) !important;
+  border-color: #ef4444 !important;
+  border-width: 2px !important;
+  border-style: dashed !important;
+}
+
+/* Insertion indicator */
+.insertion-indicator {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #3b82f6, #1d4ed8, #3b82f6);
+  border-radius: 1px;
+  z-index: 1000;
+  pointer-events: none;
+  box-shadow: 0 0 8px rgba(59, 130, 246, 0.6);
+  animation: insertionPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes insertionPulse {
+  0%, 100% {
+    opacity: 0.8;
+    transform: scaleY(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scaleY(1.2);
+  }
+}
+
+/* Insertion indicator end caps */
+.insertion-indicator > div:first-child,
+.insertion-indicator > div:last-child {
+  position: absolute;
+  top: -2px;
+  width: 6px;
+  height: 6px;
+  background: radial-gradient(circle, #3b82f6, #1d4ed8);
+  border-radius: 50%;
+  box-shadow: 0 0 6px rgba(59, 130, 246, 0.7);
+  animation: capPulse 1.5s ease-in-out infinite;
+}
+
+.insertion-indicator > div:first-child {
+  left: -3px;
+}
+
+.insertion-indicator > div:last-child {
+  right: -3px;
+}
+
+@keyframes capPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.3);
+    opacity: 1;
+  }
+}
+
+/* Drag preview styles */
+.drag-preview {
+  background: white;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  padding: 8px;
+  pointer-events: none;
+  position: absolute;
+  z-index: 9999;
+  opacity: 0.9;
+  transform: rotate(2deg);
+  transition: transform 0.1s ease;
+}
+
+/* Pane-specific drop zone styles */
+.available-pane.drop-zone-active {
+  background-color: rgba(34, 197, 94, 0.05);
+}
+
+.available-pane.drop-zone-valid {
+  background-color: rgba(34, 197, 94, 0.1) !important;
+  border-color: #22c55e !important;
+}
+
+.selected-pane.drop-zone-active {
+  background-color: rgba(59, 130, 246, 0.05);
+}
+
+.selected-pane.drop-zone-valid {
+  background-color: rgba(59, 130, 246, 0.1) !important;
+  border-color: #3b82f6 !important;
+}
+
+/* Column item drag states */
+.column-item {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: grab;
+  position: relative;
+}
+
+.column-item:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+.column-item.dragging {
+  cursor: grabbing;
+  transform: scale(0.95) rotate(2deg);
+  opacity: 0.7;
+  z-index: 1000;
+  transition: none; /* Disable transitions while dragging */
+}
+
+.column-item.drag-over {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* Reordering animations */
+.column-item.reordering {
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.column-item.moving-up {
+  transform: translateY(-4px);
+}
+
+.column-item.moving-down {
+  transform: translateY(4px);
+}
+
+/* Smooth insertion animations */
+.column-item.inserting {
+  animation: slideIn 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+.column-item.removing {
+  animation: slideOut 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes slideOut {
+  from {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(20px) scale(0.95);
+  }
+}
+
+/* Locked column styles during drag */
+.column-item.locked {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.column-item.locked:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+/* Bulk selection styles */
+.column-item.selected {
+  background-color: rgba(59, 130, 246, 0.1);
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+}
+
+/* Animation for smooth transitions */
+@keyframes dropZoneHighlight {
+  0% {
+    background-color: transparent;
+  }
+  50% {
+    background-color: rgba(59, 130, 246, 0.1);
+  }
+  100% {
+    background-color: rgba(59, 130, 246, 0.05);
+  }
+}
+
+.drop-zone-active {
+  animation: dropZoneHighlight 0.3s ease-in-out;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .drag-preview {
+    transform: none;
+    opacity: 0.8;
+  }
+  
+  .column-item:hover {
+    transform: none;
+  }
+  
+  .column-item.drag-over {
+    transform: none;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .drop-zone-valid {
+    background-color: rgba(0, 0, 255, 0.2) !important;
+    border-color: #0000ff !important;
+  }
+  
+  .drop-zone-invalid {
+    background-color: rgba(255, 0, 0, 0.2) !important;
+    border-color: #ff0000 !important;
+  }
+  
+  .insertion-indicator {
+    background-color: #0000ff;
+    height: 3px;
+  }
+}
+
+/* Validation states */
+.column-item.validation-error {
+  border-color: #ef4444 !important;
+  background-color: rgba(239, 68, 68, 0.1) !important;
+}
+
+.column-item.validation-warning {
+  border-color: #f59e0b !important;
+  background-color: rgba(245, 158, 11, 0.1) !important;
+}
+
+/* Keyboard focus states */
+.column-item:focus {
+  outline: none;
+  ring: 2px solid #3b82f6;
+  ring-offset: 1px;
+  z-index: 10;
+}
+
+.column-item.keyboard-selected {
+  background-color: rgba(59, 130, 246, 0.2) !important;
+  border-color: #3b82f6 !important;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.3);
+}
+
+/* Constraint indicators */
+.column-item.required::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  width: 6px;
+  height: 6px;
+  background-color: #ef4444;
+  border-radius: 50%;
+  z-index: 5;
+}
+
+.column-item.locked::after {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  width: 6px;
+  height: 6px;
+  background-color: #6b7280;
+  border-radius: 50%;
+  z-index: 5;
+}
+
+/* Screen reader only content */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Keyboard shortcuts styling */
+kbd {
+  background-color: #f3f4f6;
+  border: 1px solid #d1d5db;
+  border-radius: 3px;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
+  color: #374151;
+  display: inline-block;
+  font-family: 'SFMono-Regular', 'Monaco', 'Inconsolata', 'Roboto Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1;
+  padding: 2px 4px;
+  white-space: nowrap;
+}
+
+/* Validation error messages */
+.validation-error-message {
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 4px;
+  color: #dc2626;
+  font-size: 0.75rem;
+  padding: 8px 12px;
+  margin-top: 4px;
+}
+
+.validation-error-message::before {
+  content: '⚠ ';
+  font-weight: bold;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .column-item,
+  .drop-zone-active,
+  .dragging,
+  .drag-preview,
+  .insertion-indicator,
+  .keyboard-selected {
+    transition: none;
+    animation: none;
+    transform: none;
+  }
+  
+  .insertion-indicator {
+    opacity: 1;
+  }
+}

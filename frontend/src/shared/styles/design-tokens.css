@@ -1,0 +1,354 @@
+/**
+ * Design Tokens for UI Components
+ * 
+ * This file contains standardized design tokens for UI components
+ * across the application to ensure consistency and better visibility.
+ */
+
+/* Tooltip Design Tokens */
+:root {
+  /* Tooltip colors - Ocean theme */
+  --tooltip-bg-ocean: rgb(7, 89, 133);        /* ocean-800 */
+  --tooltip-text-ocean: rgb(255, 255, 255);   /* white */
+  --tooltip-border-ocean: rgb(2, 132, 199);   /* ocean-600 */
+  --tooltip-shadow-ocean: rgba(12, 74, 110, 0.2); /* ocean-900/20 */
+  
+  /* Tooltip colors - Light theme */
+  --tooltip-bg-light: rgb(255, 255, 255);     /* white */
+  --tooltip-text-light: rgb(31, 41, 55);      /* gray-800 */
+  --tooltip-border-light: rgb(229, 231, 235); /* gray-200 */
+  --tooltip-shadow-light: rgba(0, 0, 0, 0.1); /* black/10 */
+  
+  /* Tooltip colors - Dark theme */
+  --tooltip-bg-dark: rgb(17, 24, 39);         /* gray-900 */
+  --tooltip-text-dark: rgb(255, 255, 255);    /* white */
+  --tooltip-border-dark: rgb(55, 65, 81);     /* gray-700 */
+  --tooltip-shadow-dark: rgba(0, 0, 0, 0.3);  /* black/30 */
+  
+  /* Tooltip colors - Default theme (soft gray) */
+  --tooltip-bg-default: rgb(55, 65, 81);      /* gray-700 */
+  --tooltip-text-default: rgb(255, 255, 255); /* white */
+  --tooltip-border-default: rgb(75, 85, 99);  /* gray-600 */
+  --tooltip-shadow-default: rgba(0, 0, 0, 0.15); /* black/15 */
+  
+  /* Tooltip spacing and sizing */
+  --tooltip-padding-x: 0.75rem;               /* 12px */
+  --tooltip-padding-y: 0.5rem;                /* 8px */
+  --tooltip-border-radius: 0.5rem;            /* 8px */
+  --tooltip-font-size: 0.875rem;              /* 14px */
+  --tooltip-line-height: 1.25rem;             /* 20px */
+  --tooltip-max-width: 250px;
+  --tooltip-z-index: 50;
+  
+  /* Tooltip arrow */
+  --tooltip-arrow-size: 0.5rem;               /* 8px */
+  --tooltip-arrow-offset: 0.5rem;             /* 8px */
+  
+  /* Tooltip animations */
+  --tooltip-animation-duration: 200ms;
+  --tooltip-animation-timing: ease-out;
+  --tooltip-delay-default: 300ms;
+}
+
+/* Tooltip utility classes */
+.tooltip-ocean {
+  background-color: var(--tooltip-bg-ocean);
+  color: var(--tooltip-text-ocean);
+  border-color: var(--tooltip-border-ocean);
+  box-shadow: 0 10px 15px -3px var(--tooltip-shadow-ocean), 0 4px 6px -2px var(--tooltip-shadow-ocean);
+}
+
+.tooltip-light {
+  background-color: var(--tooltip-bg-light);
+  color: var(--tooltip-text-light);
+  border-color: var(--tooltip-border-light);
+  box-shadow: 0 10px 15px -3px var(--tooltip-shadow-light), 0 4px 6px -2px var(--tooltip-shadow-light);
+}
+
+.tooltip-dark {
+  background-color: var(--tooltip-bg-dark);
+  color: var(--tooltip-text-dark);
+  border-color: var(--tooltip-border-dark);
+  box-shadow: 0 10px 15px -3px var(--tooltip-shadow-dark), 0 4px 6px -2px var(--tooltip-shadow-dark);
+}
+
+/* Theme-specific tooltip classes with high specificity */
+.tooltip-theme-default {
+  background-color: var(--tooltip-bg-light) !important;
+  color: var(--tooltip-text-light) !important;
+  border: 1px solid var(--tooltip-border-light) !important;
+  box-shadow: 0 10px 15px -3px var(--tooltip-shadow-light), 0 4px 6px -2px var(--tooltip-shadow-light) !important;
+}
+
+/* Default tooltip appearance falls back to light */
+div[role="tooltip"]:not([data-theme]),
+div[role="tooltip"][data-theme="default"] {
+  background-color: var(--tooltip-bg-light) !important;
+  color: var(--tooltip-text-light) !important;
+  border-color: var(--tooltip-border-light) !important;
+  box-shadow: 0 10px 15px -3px var(--tooltip-shadow-light), 0 4px 6px -2px var(--tooltip-shadow-light) !important;
+}
+
+.tooltip-theme-light {
+  background-color: var(--tooltip-bg-light) !important;
+  color: var(--tooltip-text-light) !important;
+  border: 1px solid var(--tooltip-border-light) !important;
+  box-shadow: 0 10px 15px -3px var(--tooltip-shadow-light), 0 4px 6px -2px var(--tooltip-shadow-light) !important;
+}
+
+.tooltip-theme-dark {
+  background-color: var(--tooltip-bg-dark) !important;
+  color: var(--tooltip-text-dark) !important;
+  border: 1px solid var(--tooltip-border-dark) !important;
+  box-shadow: 0 25px 50px -12px var(--tooltip-shadow-dark) !important;
+}
+
+.tooltip-base {
+  position: fixed;
+  z-index: var(--tooltip-z-index);
+  padding: var(--tooltip-padding-y) var(--tooltip-padding-x);
+  font-size: var(--tooltip-font-size);
+  line-height: var(--tooltip-line-height);
+  border-radius: var(--tooltip-border-radius);
+  border-width: 1px;
+  pointer-events: none;
+  user-select: none;
+  animation: tooltip-fade-in var(--tooltip-animation-duration) var(--tooltip-animation-timing);
+}
+
+@keyframes tooltip-fade-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Tooltip arrow styles */
+.tooltip-arrow {
+  position: absolute;
+  width: var(--tooltip-arrow-size);
+  height: var(--tooltip-arrow-size);
+  transform: rotate(45deg);
+  border-left-width: 1px;
+  border-top-width: 1px;
+}
+
+.tooltip-arrow-top {
+  bottom: calc(-1 * var(--tooltip-arrow-size) / 2);
+  left: 50%;
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.tooltip-arrow-bottom {
+  top: calc(-1 * var(--tooltip-arrow-size) / 2);
+  left: 50%;
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.tooltip-arrow-left {
+  right: calc(-1 * var(--tooltip-arrow-size) / 2);
+  top: 50%;
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.tooltip-arrow-right {
+  left: calc(-1 * var(--tooltip-arrow-size) / 2);
+  top: 50%;
+  transform: translateY(-50%) rotate(45deg);
+}
+
+/* Close Button Size Tokens */
+:root {
+  /* Size variants - intentionally oversized for better visibility */
+  --close-button-size-xs: 1.25rem;  /* 20px */
+  --close-button-size-sm: 1.5rem;   /* 24px */
+  --close-button-size-md: 1.75rem;  /* 28px */
+  --close-button-size-lg: 2rem;     /* 32px */
+  --close-button-size-xl: 2.5rem;   /* 40px */
+  --close-button-size-2xl: 3rem;    /* 48px */
+  
+  /* Interactive states */
+  --close-button-opacity-default: 0.8;
+  --close-button-opacity-hover: 1;
+  --close-button-scale-hover: 1.1;
+  --close-button-transition: all 0.2s ease-in-out;
+  
+  /* Colors */
+  --close-button-color-default: rgb(107, 114, 128); /* gray-500 */
+  --close-button-color-hover: rgb(55, 65, 81);      /* gray-700 */
+  --close-button-bg-hover: rgb(243, 244, 246);      /* gray-100 */
+  
+  /* Dark theme colors */
+  --close-button-color-dark: rgb(209, 213, 219);    /* gray-300 */
+  --close-button-color-dark-hover: rgb(255, 255, 255); /* white */
+  --close-button-bg-dark-hover: rgba(255, 255, 255, 0.1);
+  
+  /* Colored background colors */
+  --close-button-color-colored: rgb(255, 255, 255); /* white */
+  --close-button-bg-colored-hover: rgba(255, 255, 255, 0.2);
+}
+
+/* Base close button styles - NO CIRCLE BACKGROUND */
+.close-button-base {
+  opacity: var(--close-button-opacity-default);
+  transition: var(--close-button-transition);
+  color: var(--close-button-color-default);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border: none !important;
+  background: transparent !important;
+  border-radius: 0 !important;
+}
+
+.close-button-base:hover {
+  opacity: var(--close-button-opacity-hover);
+  transform: scale(var(--close-button-scale-hover));
+  color: var(--close-button-color-hover);
+  background: transparent !important;
+  border-radius: 0 !important;
+}
+
+.close-button-base:focus {
+  outline: 2px solid rgb(59, 130, 246); /* blue-500 */
+  outline-offset: 2px;
+}
+
+/* Size variants - no background, just icon */
+.close-button-xs {
+  width: var(--close-button-size-xs);
+  height: var(--close-button-size-xs);
+  padding: 0;
+}
+
+.close-button-sm {
+  width: var(--close-button-size-sm);
+  height: var(--close-button-size-sm);
+  padding: 0;
+}
+
+.close-button-md {
+  width: var(--close-button-size-md);
+  height: var(--close-button-size-md);
+  padding: 0;
+}
+
+.close-button-lg {
+  width: var(--close-button-size-lg);
+  height: var(--close-button-size-lg);
+  padding: 0;
+}
+
+.close-button-xl {
+  width: var(--close-button-size-xl);
+  height: var(--close-button-size-xl);
+  padding: 0;
+}
+
+.close-button-2xl {
+  width: var(--close-button-size-2xl);
+  height: var(--close-button-size-2xl);
+  padding: 0;
+}
+
+/* Theme variants */
+.close-button-dark {
+  color: var(--close-button-color-dark);
+}
+
+.close-button-dark:hover {
+  color: var(--close-button-color-dark-hover);
+}
+
+.close-button-colored {
+  color: var(--close-button-color-colored);
+}
+
+.close-button-colored:hover {
+  color: var(--close-button-color-colored);
+}
+
+/* Danger variant for destructive actions */
+.close-button-danger {
+  color: rgb(239, 68, 68); /* red-500 */
+}
+
+.close-button-danger:hover {
+  color: rgb(220, 38, 38); /* red-600 */
+}
+
+/* Utility classes for common combinations */
+.close-button-modal {
+  @apply close-button-base close-button-md;
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+}
+
+.close-button-card {
+  @apply close-button-base close-button-sm;
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+}
+
+.close-button-inline {
+  @apply close-button-base close-button-sm;
+  margin-left: 0.5rem;
+}
+
+.close-button-badge {
+  @apply close-button-base close-button-xs;
+  margin-left: 0.25rem;
+}
+
+/* Accessibility improvements */
+.close-button-base[aria-label]:focus::after {
+  content: attr(aria-label);
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgb(17, 24, 39); /* gray-900 */
+  color: white;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.25rem;
+  font-size: 0.75rem;
+  white-space: nowrap;
+  z-index: 1000;
+  pointer-events: none;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .close-button-base {
+    border: 1px solid currentColor;
+  }
+  
+  .close-button-base:hover {
+    color: currentColor;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .close-button-base {
+    transition: none;
+  }
+  
+  .close-button-base:hover {
+    transform: none;
+  }
+}
+
+/* Print styles */
+@media print {
+  .close-button-base {
+    display: none;
+  }
+}

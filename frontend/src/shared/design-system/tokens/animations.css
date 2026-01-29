@@ -1,0 +1,376 @@
+/**
+ * Animation Design Tokens
+ * 
+ * Consistent animations, transitions, and motion patterns
+ * for smooth interactions across the application.
+ */
+
+:root {
+  /* === TIMING FUNCTIONS === */
+  --ease-linear: linear;
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  
+  /* Custom easing curves */
+  --ease-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  --ease-smooth: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ease-sharp: cubic-bezier(0.4, 0, 0.6, 1);
+
+  /* === DURATIONS === */
+  --duration-instant: 0ms;
+  --duration-fast: 150ms;
+  --duration-normal: 200ms;
+  --duration-slow: 300ms;
+  --duration-slower: 500ms;
+
+  /* === COMPONENT-SPECIFIC ANIMATIONS === */
+  /* Tooltip Animations */
+  --tooltip-animation-duration: var(--duration-normal);
+  --tooltip-animation-timing: var(--ease-out);
+  --tooltip-delay-default: 300ms;
+
+  /* Button Animations */
+  --button-transition-duration: var(--duration-fast);
+  --button-transition-timing: var(--ease-out);
+  --button-hover-scale: 1.02;
+  --button-active-scale: 0.98;
+
+  /* Dropdown Animations */
+  --dropdown-animation-duration: var(--duration-normal);
+  --dropdown-animation-timing: var(--ease-out);
+  --dropdown-close-duration: var(--duration-fast);
+
+  /* Modal Animations */
+  --modal-backdrop-duration: var(--duration-normal);
+  --modal-content-duration: var(--duration-normal);
+  --modal-timing: var(--ease-out);
+
+  /* Form Animations */
+  --input-focus-duration: var(--duration-fast);
+  --input-focus-timing: var(--ease-out);
+
+  /* Close Button Animations */
+  --close-button-transition: all var(--duration-normal) var(--ease-in-out);
+  --close-button-scale-hover: 1.1;
+  --close-button-opacity-default: 0.8;
+  --close-button-opacity-hover: 1;
+
+  /* Loading Animations */
+  --spinner-duration: 1s;
+  --pulse-duration: 2s;
+  --bounce-duration: 1s;
+}
+
+/* === KEYFRAME ANIMATIONS === */
+
+/* Fade animations */
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+/* Scale animations */
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes scale-out {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+}
+
+/* Slide animations */
+@keyframes slide-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-in-down {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-out-up {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes slide-out-down {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+/* Tooltip specific animations */
+@keyframes tooltip-fade-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Dropdown specific animations */
+@keyframes dropdown-open {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes dropdown-close {
+  from {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.95) translateY(-4px);
+  }
+}
+
+/* Modal animations */
+@keyframes modal-backdrop-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modal-content-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Loading animations */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(-25%);
+    animation-timing-function: cubic-bezier(0.8, 0, 1, 1);
+  }
+  50% {
+    transform: translateY(0);
+    animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
+  }
+}
+
+/* Shake animation for errors */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-2px); }
+  20%, 40%, 60%, 80% { transform: translateX(2px); }
+}
+
+/* === UTILITY CLASSES === */
+
+/* Fade animations */
+.animate-fade-in {
+  animation: fade-in var(--duration-normal) var(--ease-out);
+}
+
+.animate-fade-out {
+  animation: fade-out var(--duration-normal) var(--ease-out);
+}
+
+/* Scale animations */
+.animate-scale-in {
+  animation: scale-in var(--duration-normal) var(--ease-out);
+}
+
+.animate-scale-out {
+  animation: scale-out var(--duration-normal) var(--ease-out);
+}
+
+/* Slide animations */
+.animate-slide-in-up {
+  animation: slide-in-up var(--duration-normal) var(--ease-out);
+}
+
+.animate-slide-in-down {
+  animation: slide-in-down var(--duration-normal) var(--ease-out);
+}
+
+/* Component-specific animations */
+.animate-tooltip-in {
+  animation: tooltip-fade-in var(--tooltip-animation-duration) var(--tooltip-animation-timing);
+}
+
+.animate-dropdown-open {
+  animation: dropdown-open var(--dropdown-animation-duration) var(--dropdown-animation-timing);
+}
+
+.animate-dropdown-close {
+  animation: dropdown-close var(--dropdown-close-duration) var(--ease-in);
+}
+
+.animate-modal-backdrop {
+  animation: modal-backdrop-in var(--modal-backdrop-duration) var(--modal-timing);
+}
+
+.animate-modal-content {
+  animation: modal-content-in var(--modal-content-duration) var(--modal-timing);
+}
+
+/* Loading animations */
+.animate-spin {
+  animation: spin var(--spinner-duration) var(--ease-linear) infinite;
+}
+
+.animate-pulse {
+  animation: pulse var(--pulse-duration) var(--ease-in-out) infinite;
+}
+
+.animate-bounce {
+  animation: bounce var(--bounce-duration) infinite;
+}
+
+.animate-shake {
+  animation: shake 0.5s var(--ease-in-out);
+}
+
+/* === TRANSITION UTILITIES === */
+
+/* Basic transitions */
+.transition-none { transition: none; }
+.transition-all { transition: all var(--duration-normal) var(--ease-out); }
+.transition-colors { transition: color var(--duration-normal) var(--ease-out), background-color var(--duration-normal) var(--ease-out), border-color var(--duration-normal) var(--ease-out); }
+.transition-opacity { transition: opacity var(--duration-normal) var(--ease-out); }
+.transition-transform { transition: transform var(--duration-normal) var(--ease-out); }
+
+/* Duration modifiers */
+.duration-fast { transition-duration: var(--duration-fast); }
+.duration-normal { transition-duration: var(--duration-normal); }
+.duration-slow { transition-duration: var(--duration-slow); }
+
+/* Timing function modifiers */
+.ease-linear { transition-timing-function: var(--ease-linear); }
+.ease-in { transition-timing-function: var(--ease-in); }
+.ease-out { transition-timing-function: var(--ease-out); }
+.ease-in-out { transition-timing-function: var(--ease-in-out); }
+
+/* === HOVER EFFECTS === */
+.hover-lift {
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.hover-lift:hover {
+  transform: translateY(-2px);
+}
+
+.hover-scale {
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.hover-scale:hover {
+  transform: scale(1.05);
+}
+
+.hover-glow {
+  transition: box-shadow var(--duration-normal) var(--ease-out);
+}
+
+.hover-glow:hover {
+  box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+}
+
+/* === REDUCED MOTION SUPPORT === */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  
+  /* Disable hover effects for reduced motion */
+  .hover-lift:hover,
+  .hover-scale:hover {
+    transform: none;
+  }
+  
+  /* Keep essential animations but make them instant */
+  .animate-spin {
+    animation: none;
+  }
+  
+  .animate-pulse {
+    animation: none;
+    opacity: 0.8;
+  }
+}
+
+/* === PRINT STYLES === */
+@media print {
+  /* Disable all animations for print */
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

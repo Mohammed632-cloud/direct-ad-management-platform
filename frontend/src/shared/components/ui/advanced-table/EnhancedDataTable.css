@@ -1,0 +1,1144 @@
+/* Enhanced Data Table Styling - Based on Design System Standards */
+/* 
+ * CRITICAL RULES:
+ * 1. ALL rows MUST be 32px compact height (Products table standard)
+ * 2. NO multi-line text allowed - use truncate with ellipsis
+ * 3. Action buttons MUST be h-9 w-9 p-0 (36px square)
+ * 4. Primary text MUST be font-semibold text-sm text-ocean-800
+ */
+
+/* Import design tokens */
+/*@import '../../../design-system/tokens/index.css';*/
+
+/* CRITICAL: Force table styling to override any global styles */
+/* This ensures our table styles take precedence over any conflicting CSS */
+
+/* Reset all table elements within our components */
+.enhanced-data-table *,
+.advanced-data-table * {
+    box-sizing: border-box;
+}
+
+/* Apply Open Sans font to all table text elements - matching old app style */
+.enhanced-data-table,
+.advanced-data-table,
+.enhanced-data-table table,
+.advanced-data-table table,
+.enhanced-data-table th,
+.enhanced-data-table td,
+.advanced-data-table th,
+.advanced-data-table td {
+    font-family: "Open Sans", sans-serif !important;
+}
+
+    /* Force table structure */
+    .enhanced-data-table table,
+    .advanced-data-table table {
+        display: table !important;
+        table-layout: fixed !important;
+        /* Fixed layout required for column resizing */
+        border-collapse: collapse !important;
+        border-spacing: 0 !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    .enhanced-data-table thead,
+    .advanced-data-table thead {
+        display: table-header-group !important;
+    }
+
+    .enhanced-data-table tbody,
+    .advanced-data-table tbody {
+        display: table-row-group !important;
+    }
+
+        .enhanced-data-table .table-row,
+        .enhanced-data-table tbody tr .enhanced-data-table tr,
+        .advanced-data-table tr {
+            display: table-row !important;
+        }
+
+    .enhanced-data-table th,
+    .enhanced-data-table td,
+    .advanced-data-table th,
+    .advanced-data-table td {
+        display: table-cell !important;
+    }
+
+/* Universal table styling - Apply to both enhanced and advanced data tables */
+.enhanced-data-table,
+.advanced-data-table,
+[class*="enhanced-data-table"],
+[class*="advanced-data-table"] {
+    /* Ensure all table containers get base styling */
+    background: rgb(255, 255, 255) !important;
+    border: 1px solid rgb(229, 231, 235) !important;
+    border-radius: 8px !important;
+    overflow: hidden !important;
+    width: 100% !important;
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06) !important;
+}
+
+/* CRITICAL: Force table styling with high specificity */
+/* This ensures our table styles override any conflicting CSS */
+
+/* Sticky header implementation for search results table */
+.search-results-scroll-container {
+    position: relative !important;
+    height: 100% !important;
+    overflow: hidden !important;
+    /* Prevent double scroll */
+}
+
+    .search-results-scroll-container .enhanced-data-table {
+        height: 100% !important;
+        display: flex !important;
+        flex-direction: column !important;
+        background: white !important;
+        border-radius: 8px !important;
+    }
+
+        .search-results-scroll-container .enhanced-data-table .overflow-x-auto {
+            flex: 1 1 auto !important;
+            overflow: auto !important;
+            position: relative !important;
+            margin-top: -1px !important;
+            /* Hide thead bottom border overlap */
+        }
+
+        .search-results-scroll-container .enhanced-data-table table {
+            width: 100% !important;
+            border-collapse: separate !important;
+            border-spacing: 0 !important;
+            background: white !important;
+        }
+
+        /* Make header sticky */
+        .search-results-scroll-container .enhanced-data-table thead {
+            position: sticky !important;
+            top: 0 !important;
+            z-index: 50 !important;
+            background: rgb(243, 244, 246) !important;
+        }
+
+            .search-results-scroll-container .enhanced-data-table thead tr {
+                position: sticky !important;
+                top: 0 !important;
+                z-index: 50 !important;
+                background: rgb(243, 244, 246) !important;
+                box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1) !important;
+                /* Subtle shadow for depth */
+            }
+
+
+/* Universal table styling fallback */
+.enhanced-data-table table,
+.enhanced-data-table .data-table,
+.advanced-data-table table,
+.advanced-data-table .data-table,
+div[class*="enhanced-data-table"] table,
+div[class*="advanced-data-table"] table {
+    border-collapse: collapse !important;
+    width: max-content !important;
+    min-width: 100% !important;
+    table-layout: fixed !important;
+    /* Fixed layout required for column resizing */
+}
+
+.enhanced-data-table tbody tr,
+.advanced-data-table tbody tr,
+div[class*="enhanced-data-table"] tbody tr,
+div[class*="advanced-data-table"] tbody tr {
+    border-bottom: 1px solid rgb(229, 231, 235) !important
+}
+
+.enhanced-data-table thead,
+.advanced-data-table thead,
+div[class*="enhanced-data-table"] thead,
+div[class*="advanced-data-table"] thead {
+    background-color: rgb(243, 244, 246) !important;
+}
+
+    .enhanced-data-table thead th,
+    .advanced-data-table thead th,
+    div[class*="enhanced-data-table"] thead th,
+    div[class*="advanced-data-table"] thead th {
+        background-color: rgb(243, 244, 246) !important;
+        border-bottom: 1px solid rgb(209, 213, 219) !important;
+        padding: 12px 16px !important;
+        font-family: "Open Sans", sans-serif !important;
+        font-size: 14px !important;
+        line-height: 16px !important;
+        font-weight: 600 !important;
+        color: rgb(55, 65, 81) !important;
+    }
+
+.enhanced-data-table tbody td,
+.advanced-data-table tbody td,
+div[class*="enhanced-data-table"] tbody td,
+div[class*="advanced-data-table"] tbody td {
+    padding: 12px 16px !important;
+    font-family: "Open Sans", sans-serif !important;
+    font-size: 14px !important;
+    line-height: 16px !important;
+    color: rgb(17, 24, 39) !important;
+}
+
+/* Table Container - Following tables.md standards */
+.enhanced-data-table,
+.advanced-data-table,
+div.enhanced-data-table,
+div.advanced-data-table {
+    background: rgb(255, 255, 255) !important;
+    /* --color-white */
+    border: 1px solid rgb(229, 231, 235) !important;
+    /* --color-gray-200 */
+    border-radius: 8px !important;
+    overflow: hidden !important;
+    width: 100% !important;
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06) !important;
+}
+
+    /* Table - Following tables.md standards */
+    .enhanced-data-table .data-table,
+    .enhanced-data-table table.data-table,
+    .enhanced-data-table table,
+    .advanced-data-table .data-table,
+    .advanced-data-table table.data-table,
+    .advanced-data-table table {
+        width: max-content !important;
+        min-width: 100% !important;
+        border-collapse: collapse !important;
+        table-layout: fixed !important;
+        /* Fixed layout required for column resizing */
+        font-family: "Open Sans", sans-serif !important;
+        font-size: 14px !important;
+        line-height: 16px !important;
+        margin: 0 !important;
+        border-spacing: 0 !important;
+    }
+
+        /* Column width optimization - prevent unnecessary space allocation */
+        .enhanced-data-table .data-table th,
+        .enhanced-data-table .data-table td,
+        .advanced-data-table .data-table th,
+        .advanced-data-table .data-table td {
+            box-sizing: border-box !important;
+            overflow: hidden !important;
+            text-overflow: ellipsis !important;
+            white-space: nowrap !important;
+        }
+
+            /* Auto-size columns when no explicit width is set */
+            .enhanced-data-table .data-table th:not([style*="width"]),
+            .enhanced-data-table .data-table td:not([style*="width"]),
+            .advanced-data-table .data-table th:not([style*="width"]),
+            .advanced-data-table .data-table td:not([style*="width"]) {
+                width: auto !important;
+                /* min-width removed to allow unlimited column resizing */
+            }
+
+    /* Dynamic column width support - works with fixed table layout */
+    .enhanced-data-table .data-table,
+    .advanced-data-table .data-table {
+        table-layout: fixed !important;
+        /* Required for column resizing */
+    }
+
+    /* Standard column width constraints - removed to allow unlimited resizing */
+    /* Default width constraints for non-dynamic columns - removed to allow unlimited resizing */
+
+    /* Header - Following tables.md standards with enhanced contrast */
+    .enhanced-data-table .table-header,
+    .enhanced-data-table thead.table-header,
+    .advanced-data-table .table-header,
+    .advanced-data-table thead.table-header {
+        background-color: rgb(243, 244, 246) !important;
+        /* --color-gray-100 - Better contrast */
+    }
+
+        .enhanced-data-table .table-header-row,
+        .enhanced-data-table .table-header tr {
+            height: 48px !important;
+        }
+
+            .enhanced-data-table .table-header-row > th,
+            .enhanced-data-table .table-header tr > th {
+                height: 48px !important;
+                vertical-align: middle !important;
+            }
+
+        .enhanced-data-table .table-header-cell,
+        .enhanced-data-table .table-header th {
+            padding: 3px 12px !important;
+            text-align: left !important;
+            font-family: "Open Sans", sans-serif !important;
+            font-size: 14px !important;
+            line-height: 16px !important;
+            font-weight: 600 !important;
+            /* font-semibold */
+            color: rgb(55, 65, 81) !important;
+            /* --color-gray-700 - Darker text for better contrast */
+            border-bottom: 1px solid rgb(209, 213, 219) !important;
+            /* --color-gray-300 - More visible border */
+            height: 48px !important;
+            vertical-align: middle !important;
+            background-color: rgb(243, 244, 246) !important;
+            /* --color-gray-100 - Better contrast */
+            position: relative !important;
+            /* ensure resize handle positioning */
+            overflow: hidden !important;
+            /* Enable ellipsis for header text */
+        }
+
+            /* Table header text ellipsis support */
+            .enhanced-data-table .table-header-text,
+            .enhanced-data-table .table-header th .table-header-text,
+            .advanced-data-table .table-header-text,
+            .advanced-data-table .table-header th .table-header-text {
+                overflow: hidden !important;
+                text-overflow: ellipsis !important;
+                white-space: nowrap !important;
+                display: inline-block !important;
+                max-width: 100% !important;
+                text-align: left !important;
+            }
+
+            /* Ensure header content container aligns properly */
+            .enhanced-data-table .table-header-cell > div,
+            .enhanced-data-table .table-header th > div,
+            .advanced-data-table .table-header-cell > div,
+            .advanced-data-table thead th > div {
+                display: flex !important;
+                align-items: center !important;
+                height: 100% !important;
+                min-height: 32px !important;
+            }
+
+            /* Ensure truncate class works properly in headers */
+            .enhanced-data-table .table-header .truncate,
+            .enhanced-data-table .table-header-cell .truncate,
+            .advanced-data-table .table-header .truncate,
+            .advanced-data-table .table-header-cell .truncate {
+                overflow: hidden !important;
+                text-overflow: ellipsis !important;
+                white-space: nowrap !important;
+                display: block !important;
+                max-width: 100% !important;
+            }
+
+    /* Universal header text ellipsis support - applies to all table headers */
+    .enhanced-data-table thead th,
+    .enhanced-data-table .table-header-cell,
+    .advanced-data-table thead th,
+    .advanced-data-table .table-header-cell {
+        overflow: hidden !important;
+    }
+
+        .enhanced-data-table thead th > *,
+        .enhanced-data-table .table-header-cell > *,
+        .advanced-data-table thead th > *,
+        .advanced-data-table .table-header-cell > * {
+            overflow: hidden !important;
+            text-overflow: ellipsis !important;
+            white-space: nowrap !important;
+            max-width: 100% !important;
+        }
+
+        /* Specific support for header text spans and divs */
+        .enhanced-data-table thead th span,
+        .enhanced-data-table thead th div,
+        .enhanced-data-table .table-header-cell span,
+        .enhanced-data-table .table-header-cell div,
+        .advanced-data-table thead th span,
+        .advanced-data-table thead th div,
+        .advanced-data-table .table-header-cell span,
+        .advanced-data-table .table-header-cell div {
+            overflow: hidden !important;
+            text-overflow: ellipsis !important;
+            white-space: nowrap !important;
+            display: inline-block !important;
+            max-width: 100% !important;
+            vertical-align: middle !important;
+        }
+
+    /* Body - Following tables.md standards - COMPACT BY DEFAULT */
+    .enhanced-data-table .table-body,
+    .enhanced-data-table tbody.table-body {
+        background-color: rgb(255, 255, 255) !important;
+        /* --color-white */
+    }
+
+    .enhanced-data-table .table-row,
+    .enhanced-data-table tbody tr {
+        height: 32px !important;
+        /* COMPACT BY DEFAULT - Products table standard */
+        min-height: 32px !important;
+        max-height: 32px !important;
+        transition: background-color 150ms ease-in-out !important;
+        border-bottom: 1px solid rgb(229, 231, 235) !important;
+        /* --color-gray-100 */
+    }
+
+        .enhanced-data-table .table-row:hover,
+        .enhanced-data-table tbody tr:hover {
+            background-color: rgb(249, 250, 251) !important;
+            /* --color-gray-50 */
+        }
+
+        .enhanced-data-table .table-row.selected,
+        .enhanced-data-table tbody tr.selected {
+            background-color: rgb(240, 249, 255) !important;
+            /* --color-ocean-50 */
+            border-color: rgb(186, 230, 253) !important;
+            /* --color-ocean-200 */
+        }
+
+        /* Group row styling */
+        .enhanced-data-table .table-row--group,
+        .advanced-data-table .table-row--group {
+            background-color: #f9fafb !important; /* gray-50 */
+            border-bottom: 1px solid #e5e7eb !important; /* gray-200 */
+            font-weight: 600 !important;
+        }
+
+        .enhanced-data-table .table-row--group:hover,
+        .advanced-data-table .table-row--group:hover {
+            background-color: #f3f4f6 !important; /* gray-100 */
+        }
+
+    /* Cells - Following tables.md standards - SINGLE LINE ONLY */
+    .enhanced-data-table .table-cell,
+    .enhanced-data-table tbody td {
+        padding: 6px 16px !important;
+        /* Compact padding for 32px rows */
+        vertical-align: middle !important;
+        font-family: "Open Sans", sans-serif !important;
+        font-size: 14px !important;
+        line-height: 16px !important;
+        color: rgb(17, 24, 39) !important;
+        /* --color-gray-900 */
+        border-right: none !important;
+        white-space: nowrap !important;
+        /* PREVENT multi-line text */
+        overflow: hidden !important;
+        /* Hide overflow text */
+        text-overflow: ellipsis !important;
+        /* Show ... for long text */
+    }
+
+    /* Action cell styling - Products table standard */
+    .enhanced-data-table .table-cell--action,
+    .enhanced-data-table td.table-cell--action,
+    .enhanced-data-table th.table-cell--action {
+        padding: 8px !important;
+        width: 50px !important;
+        min-width: 50px !important;
+        max-width: 50px !important;
+        text-align: center !important;
+        display: table-cell !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+    }
+
+/* Action buttons - Products table standard */
+.table-cell--action button {
+    height: 36px !important;
+    /* h-9 */
+    width: 36px !important;
+    /* w-9 */
+    padding: 0 !important;
+    /* p-0 */
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-radius: 6px !important;
+    border: none !important;
+    background: transparent !important;
+    cursor: pointer !important;
+    transition: all 200ms ease-in-out !important;
+}
+
+    .table-cell--action button:hover {
+        background-color: rgb(243, 244, 246) !important;
+        /* hover:bg-gray-100 */
+    }
+
+    .table-cell--action button.text-red-600 {
+        color: rgb(220, 38, 38) !important;
+        /* text-red-600 */
+    }
+
+        .table-cell--action button.text-red-600:hover {
+            color: rgb(185, 28, 28) !important;
+            /* hover:text-red-700 */
+            background-color: rgb(254, 242, 242) !important;
+            /* hover:bg-red-50 */
+        }
+
+    /* Icon sizing - Products table standard */
+    .table-cell--action button svg {
+        height: 16px !important;
+        /* h-4 */
+        width: 16px !important;
+        /* w-4 */
+    }
+
+/* Text alignment utilities */
+.table-cell.text-left {
+    text-align: left;
+}
+
+.table-cell.text-center {
+    text-align: center;
+}
+
+.table-cell.text-right {
+    text-align: right;
+}
+
+/* Row Density Variants - Products Table Standard (32px compact) */
+
+/* Compact density - Products table standard - SINGLE LINE ONLY */
+.enhanced-data-table[data-density="compact"] .table-row,
+.enhanced-data-table[data-density="compact"] tbody tr,
+.enhanced-data-table[data-density="compact"] tbody tr.table-row {
+    height: 32px !important;
+    /* Products table standard */
+    min-height: 32px !important;
+    max-height: 32px !important;
+}
+
+    .enhanced-data-table[data-density="compact"] .table-cell,
+    .enhanced-data-table[data-density="compact"] tbody tr td,
+    .enhanced-data-table[data-density="compact"] tbody td.table-cell {
+        padding-top: 3px !important;
+        padding-bottom: 3px !important;
+        padding-left: 12px !important;
+        padding-right: 12px !important;
+        white-space: nowrap !important;
+        /* PREVENT multi-line text */
+        overflow: hidden !important;
+        /* Hide overflow text */
+        text-overflow: ellipsis !important;
+        /* Show ... for long text */
+    }
+
+/* Normal density - ALSO COMPACT (32px) */
+.enhanced-data-table[data-density="normal"] .table-row,
+.enhanced-data-table[data-density="normal"] tbody tr {
+    height: 32px !important;
+    /* Products table standard - NO tall rows */
+    min-height: 32px !important;
+    max-height: 32px !important;
+}
+
+    .enhanced-data-table[data-density="normal"] .table-cell,
+    .enhanced-data-table[data-density="normal"] tbody tr td {
+        padding-top: 6px !important;
+        padding-bottom: 6px !important;
+        padding-left: 16px !important;
+        padding-right: 16px !important;
+    }
+
+/* Comfortable density - STILL SINGLE LINE ONLY */
+.enhanced-data-table[data-density="comfortable"] .table-row,
+.enhanced-data-table[data-density="comfortable"] tbody tr {
+    height: 40px !important;
+    /* Slightly taller but still compact */
+    min-height: 40px !important;
+    max-height: 40px !important;
+}
+
+    .enhanced-data-table[data-density="comfortable"] .table-cell,
+    .enhanced-data-table[data-density="comfortable"] tbody tr td {
+        padding-top: 10px !important;
+        padding-bottom: 10px !important;
+        padding-left: 16px !important;
+        padding-right: 16px !important;
+        white-space: nowrap !important;
+        /* PREVENT multi-line text */
+        overflow: hidden !important;
+        /* Hide overflow text */
+        text-overflow: ellipsis !important;
+        /* Show ... for long text */
+    }
+
+/* Force compact density for schedules table specifically */
+#schedules-table .enhanced-data-table,
+#schedules-table.enhanced-data-table,
+div#schedules-table .enhanced-data-table {
+    background: rgb(255, 255, 255) !important;
+    border: 1px solid rgb(229, 231, 235) !important;
+    border-radius: 8px !important;
+    overflow: hidden !important;
+}
+
+    #schedules-table .table-row,
+    #schedules-table tbody tr,
+    #schedules-table .enhanced-data-table tbody tr {
+        height: 32px !important;
+        /* Products table standard */
+        min-height: 32px !important;
+        max-height: 32px !important;
+        border-bottom: 1px solid rgb(243, 244, 246) !important;
+    }
+
+        #schedules-table .table-cell,
+        #schedules-table tbody tr td,
+        #schedules-table .enhanced-data-table tbody tr td {
+            padding-top: 6px !important;
+            padding-bottom: 6px !important;
+            padding-left: 16px !important;
+            padding-right: 16px !important;
+        }
+
+    #schedules-table .table-header,
+    #schedules-table thead,
+    #schedules-table .enhanced-data-table thead {
+        background-color: rgb(243, 244, 246) !important;
+    }
+
+        #schedules-table .table-header-cell,
+        #schedules-table thead th,
+        #schedules-table .enhanced-data-table thead th {
+            background-color: rgb(243, 244, 246) !important;
+            border-bottom: 1px solid rgb(209, 213, 219) !important;
+            padding: 12px 16px !important;
+        }
+
+/* Loading skeleton */
+.table-row .animate-pulse {
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+
+    0%, 100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: .5;
+    }
+}
+
+/* Focus styles for accessibility (keyboard only) */
+.table-header-cell:focus-visible,
+.table-row:focus-visible {
+    outline: 2px solid var(--color-ocean-500);
+    outline-offset: 2px;
+}
+
+/* Checkbox styling - Ensure checkboxes are visible and properly styled */
+.enhanced-data-table input[type="checkbox"],
+.advanced-data-table input[type="checkbox"] {
+    appearance: auto !important;
+    -webkit-appearance: checkbox !important;
+    -moz-appearance: checkbox !important;
+    width: 16px !important;
+    height: 16px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 2px solid rgb(209, 213, 219) !important;
+    /* gray-300 */
+    border-radius: 4px !important;
+    background-color: rgb(255, 255, 255) !important;
+    cursor: pointer !important;
+    position: relative !important;
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    vertical-align: middle !important;
+    z-index: 10 !important;
+}
+
+    .enhanced-data-table input[type="checkbox"]:checked,
+    .advanced-data-table input[type="checkbox"]:checked {
+        background-color: rgb(14, 165, 233) !important;
+        /* ocean-500 */
+        border-color: rgb(14, 165, 233) !important;
+        /* ocean-500 */
+        color: rgb(255, 255, 255) !important;
+    }
+
+    .enhanced-data-table input[type="checkbox"]:focus,
+    .advanced-data-table input[type="checkbox"]:focus {
+        outline: none !important;
+        /* prevent blue outline artifacts */
+        outline-offset: 0 !important;
+        border-color: rgb(14, 165, 233) !important;
+        /* ocean-500 subtle focus */
+    }
+
+    .enhanced-data-table input[type="checkbox"]:hover,
+    .advanced-data-table input[type="checkbox"]:hover {
+        border-color: rgb(14, 165, 233) !important;
+        /* ocean-500 */
+    }
+
+/* Ensure checkbox is visible in action cells */
+.enhanced-data-table .table-cell--action input[type="checkbox"],
+.advanced-data-table .table-cell--action input[type="checkbox"] {
+    margin: auto !important;
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    position: relative !important;
+    z-index: 20 !important;
+}
+
+/* Table checkbox specific styling */
+.table-checkbox {
+    appearance: auto !important;
+    -webkit-appearance: checkbox !important;
+    -moz-appearance: checkbox !important;
+    width: 16px !important;
+    height: 16px !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    border: 2px solid rgb(209, 213, 219) !important;
+    /* gray-300 */
+    border-radius: 4px !important;
+    background-color: rgb(255, 255, 255) !important;
+    cursor: pointer !important;
+    position: relative !important;
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    vertical-align: middle !important;
+    accent-color: rgb(14, 165, 233) !important;
+    /* ocean-500 */
+    z-index: 20 !important;
+}
+
+    .table-checkbox:checked {
+        background-color: rgb(14, 165, 233) !important;
+        /* ocean-500 */
+        border-color: rgb(14, 165, 233) !important;
+        /* ocean-500 */
+        color: rgb(255, 255, 255) !important;
+    }
+
+    .table-checkbox:focus {
+        outline: none !important;
+        outline-offset: 0 !important;
+        border-color: rgb(14, 165, 233) !important;
+        /* ocean-500 */
+    }
+
+    .table-checkbox:hover {
+        border-color: rgb(14, 165, 233) !important;
+        /* ocean-500 */
+    }
+
+/* Drag handle inline styling */
+.table-header-cell .drag-handle,
+.enhanced-data-table .table-header-cell .drag-handle,
+.advanced-data-table thead th .drag-handle {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    height: 20px !important;
+    width: 20px !important;
+}
+
+/* Column resize handle */
+.resize-handle {
+    width: 8px !important;
+    /* Wider for easier grabbing */
+    margin-right: -4px !important;
+    /* Overlap to keep column width visually stable */
+    background-color: transparent !important;
+    position: absolute !important;
+    right: 0 !important;
+    top: 0 !important;
+    bottom: 0 !important;
+    cursor: col-resize !important;
+    z-index: 10 !important;
+    /* Ensure it's above other elements */
+}
+
+    .resize-handle:hover {
+        background-color: rgba(14, 165, 233, 0.2) !important;
+        /* ocean-500 tint */
+    }
+
+    /* Visible divider line */
+    .resize-handle::after {
+        content: '';
+        position: absolute;
+        top: 4px;
+        bottom: 4px;
+        left: 50%;
+        width: 2px;
+        background-color: rgb(209, 213, 219);
+        /* gray-300 */
+        transform: translateX(-50%);
+    }
+
+    .resize-handle:hover::after {
+        background-color: rgb(14, 165, 233);
+        /* ocean-500 */
+        width: 2px;
+    }
+
+/* Ensure resize handle is properly positioned within table headers */
+.enhanced-data-table .table-header-cell,
+.advanced-data-table thead th {
+    position: relative !important;
+}
+
+/* Prevent text selection during resize */
+.enhanced-data-table.resizing,
+.advanced-data-table.resizing {
+    user-select: none !important;
+    -webkit-user-select: none !important;
+    -moz-user-select: none !important;
+    -ms-user-select: none !important;
+}
+
+/* Ensure resize cursor is visible */
+.enhanced-data-table .resize-handle:hover,
+.advanced-data-table .resize-handle:hover {
+    cursor: col-resize !important;
+}
+
+/* COMPREHENSIVE ADVANCED DATA TABLE SUPPORT */
+/* Ensure AdvancedDataTable gets all the same styling as EnhancedDataTable */
+
+.advanced-data-table {
+    background: rgb(255, 255, 255) !important;
+    border: 1px solid rgb(229, 231, 235) !important;
+    border-radius: 8px !important;
+    overflow: hidden !important;
+    width: 100% !important;
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06) !important;
+}
+
+    .advanced-data-table table {
+        width: 100% !important;
+        border-collapse: collapse !important;
+        font-size: 0.875rem !important;
+        margin: 0 !important;
+        border-spacing: 0 !important;
+    }
+
+    .advanced-data-table thead {
+        background-color: rgb(243, 244, 246) !important;
+    }
+
+        .advanced-data-table thead th {
+            background-color: rgb(243, 244, 246) !important;
+            border-bottom: 1px solid rgb(209, 213, 219) !important;
+            padding: 12px 16px !important;
+            font-weight: 600 !important;
+            color: rgb(55, 65, 81) !important;
+            text-align: left !important;
+            font-size: 0.875rem !important;
+            overflow: hidden !important;
+            /* Enable ellipsis for header text */
+        }
+
+    .advanced-data-table tbody {
+        background-color: rgb(255, 255, 255) !important;
+    }
+
+        .advanced-data-table tbody tr {
+            height: 32px !important;
+            /* COMPACT BY DEFAULT - Products table standard */
+            min-height: 32px !important;
+            max-height: 32px !important;
+            transition: background-color 150ms ease-in-out !important;
+            border-bottom: 1px solid rgb(243, 244, 246) !important;
+        }
+
+            .advanced-data-table tbody tr:hover {
+                background-color: rgb(249, 250, 251) !important;
+            }
+
+            .advanced-data-table tbody tr.selected {
+                background-color: rgb(240, 249, 255) !important;
+                border-color: rgb(186, 230, 253) !important;
+            }
+
+        .advanced-data-table tbody td {
+            padding: 6px 16px !important;
+            /* Compact padding for 32px rows */
+            vertical-align: middle !important;
+            color: rgb(17, 24, 39) !important;
+            font-size: 0.875rem !important;
+            line-height: 1.2 !important;
+            /* Tighter line height for single-line text */
+            border-right: none !important;
+        }
+
+    /* Action buttons in AdvancedDataTable */
+    .advanced-data-table .table-cell--action button,
+    .advanced-data-table td button {
+        height: 36px !important;
+        width: 36px !important;
+        padding: 0 !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        border-radius: 6px !important;
+        border: none !important;
+        background: transparent !important;
+        cursor: pointer !important;
+        transition: all 200ms ease-in-out !important;
+    }
+
+        .advanced-data-table .table-cell--action button:hover,
+        .advanced-data-table td button:hover {
+            background-color: rgb(243, 244, 246) !important;
+        }
+
+        .advanced-data-table .table-cell--action button svg,
+        .advanced-data-table td button svg {
+            height: 16px !important;
+            width: 16px !important;
+        }
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+    .table-row {
+        border-bottom: 2px solid var(--color-gray-200);
+    }
+
+    .table-cell {
+        border-right: 1px solid var(--color-gray-200);
+    }
+}
+
+/* Responsive behavior - Prevent column cutting */
+.enhanced-data-table .overflow-x-auto,
+.advanced-data-table .overflow-x-auto {
+    overflow-x: auto !important;
+    overflow-y: visible !important;
+    min-width: 0 !important;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-gutter: stable both-edges;
+}
+
+/* Allow table to be wider than container to prevent column cutting */
+.enhanced-data-table .data-table,
+.advanced-data-table .data-table {
+    min-width: max-content !important;
+    width: max-content !important;
+    table-layout: fixed !important;
+}
+
+    /* Ensure table cells respect fixed widths */
+    .enhanced-data-table .data-table th,
+    .enhanced-data-table .data-table td,
+    .advanced-data-table .data-table th,
+    .advanced-data-table .data-table td {
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        white-space: nowrap !important;
+        box-sizing: border-box !important;
+        min-width: 0 !important;
+        /* Allow cells to be smaller than content */
+    }
+
+/* Prevent text wrapping in cells */
+.enhanced-data-table .table-cell,
+.enhanced-data-table .table-header-cell,
+.advanced-data-table .table-cell,
+.advanced-data-table .table-header-cell {
+    white-space: nowrap !important;
+}
+
+/* Align snap to column starts to avoid half columns showing */
+.enhanced-data-table thead.table-header th.table-header-cell,
+.advanced-data-table thead th {
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+}
+
+@media (max-width: 1024px) {
+
+    .enhanced-data-table,
+    .advanced-data-table {
+        overflow-x: auto !important;
+    }
+}
+
+@media (max-width: 640px) {
+    .table-cell {
+        padding: 8px 12px;
+    }
+
+    .table-header-cell {
+        padding: 12px;
+    }
+}
+
+/* Typography Standards - Products Table Pattern */
+
+/* Primary text (names, titles) - Products table standard - SINGLE LINE ONLY */
+.table-text-primary {
+    font-weight: 600 !important;
+    /* font-semibold */
+    font-size: 0.875rem !important;
+    /* text-sm */
+    color: rgb(7, 89, 133) !important;
+    /* text-ocean-800 */
+    display: block !important;
+    white-space: nowrap !important;
+    /* ENFORCE single line */
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    max-width: 100% !important;
+    line-height: 1.2 !important;
+    /* Tight line height */
+}
+
+/* Secondary text (descriptions) */
+.table-text-secondary {
+    font-size: 0.75rem !important;
+    /* text-xs */
+    color: rgb(75, 85, 99) !important;
+    /* text-gray-600 */
+}
+
+/* Regular data text */
+.table-text-data {
+    font-size: 0.875rem !important;
+    /* text-sm */
+    color: rgb(55, 65, 81) !important;
+    /* text-gray-700 */
+}
+
+/* Muted text (empty states) */
+.table-text-muted {
+    color: rgb(156, 163, 175) !important;
+    /* text-gray-400 */
+}
+
+/* Badge styling - Products table standard */
+.table-badge {
+    display: inline-flex !important;
+    padding: 4px 8px !important;
+    /* px-2 py-1 */
+    font-size: 0.75rem !important;
+    /* text-xs */
+    font-weight: 500 !important;
+    /* font-medium */
+    border-radius: 9999px !important;
+    /* rounded-full */
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+/* Active status badge */
+.table-badge--active {
+    background-color: rgb(220, 252, 231) !important;
+    /* bg-green-100 */
+    color: rgb(22, 101, 52) !important;
+    /* text-green-800 */
+}
+
+/* Inactive status badge */
+.table-badge--inactive {
+    background-color: rgb(254, 226, 226) !important;
+    /* bg-red-100 */
+    color: rgb(153, 27, 27) !important;
+    /* text-red-800 */
+}
+
+/* CRITIC
+AL FIX: Force selection column visibility */
+/* This ensures selection checkboxes are always visible regardless of other CSS conflicts */
+
+/* Selection column header */
+.enhanced-data-table thead th:first-child,
+.advanced-data-table thead th:first-child,
+.enhanced-data-table .table-header-cell:first-child,
+.advanced-data-table .table-header-cell:first-child {
+    min-width: 50px !important;
+    padding: 8px !important;
+    text-align: center !important;
+    display: table-cell !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    position: relative !important;
+    z-index: 10 !important;
+}
+
+/* Selection column body cells */
+.enhanced-data-table tbody td:first-child,
+.advanced-data-table tbody td:first-child,
+.enhanced-data-table .table-cell:first-child,
+.advanced-data-table .table-cell:first-child {
+    width: 50px !important;
+    min-width: 50px !important;
+    max-width: 50px !important;
+    padding: 8px !important;
+    display: table-cell !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    position: relative !important;
+    z-index: 10 !important;
+}
+
+/* Force all checkboxes to be visible */
+.enhanced-data-table input[type="checkbox"],
+.advanced-data-table input[type="checkbox"],
+.enhanced-data-table .table-checkbox,
+.advanced-data-table .table-checkbox {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    width: 16px !important;
+    height: 16px !important;
+    margin: 0 auto !important;
+    position: relative !important;
+    z-index: 30 !important;
+    cursor: pointer !important;
+    appearance: auto !important;
+    -webkit-appearance: checkbox !important;
+    -moz-appearance: checkbox !important;
+}
+
+/* Ensure selection column is never hidden */
+.enhanced-data-table thead th:first-child input[type="checkbox"],
+.enhanced-data-table tbody td:first-child input[type="checkbox"],
+.advanced-data-table thead th:first-child input[type="checkbox"],
+.advanced-data-table tbody td:first-child input[type="checkbox"] {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    position: relative !important;
+    z-index: 50 !important;
+}
+
+/* Override any potential hiding styles */
+.enhanced-data-table *[style*="display: none"] input[type="checkbox"],
+.enhanced-data-table *[style*="visibility: hidden"] input[type="checkbox"],
+.enhanced-data-table *[style*="opacity: 0"] input[type="checkbox"],
+.advanced-data-table *[style*="display: none"] input[type="checkbox"],
+.advanced-data-table *[style*="visibility: hidden"] input[type="checkbox"],
+.advanced-data-table *[style*="opacity: 0"] input[type="checkbox"] {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+/* Debug: Add a visible border to selection columns for troubleshooting */
+
+
+/* Ensure proper table layout for selection column */
+.enhanced-data-table table,
+.advanced-data-table table {
+    table-layout: fixed !important;
+}
+
+    .enhanced-data-table table colgroup col:first-child,
+    .advanced-data-table table colgroup col:first-child {
+        width: 50px !important;
+    }

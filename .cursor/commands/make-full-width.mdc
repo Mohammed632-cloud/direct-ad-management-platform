@@ -1,0 +1,169 @@
+---
+name: make-full-width
+description: Make any page use almost full screen width (0.5in margins) by breaking out of parent container constraints
+---
+
+# Make Page Full Width
+
+You are tasked with transforming a page component to use almost full screen width.
+
+## Instructions
+
+1. **Read the target file** specified by the user
+2. **Identify the main return container** - usually the top-level div in the return statement
+3. **Apply the full-width pattern** by replacing the container styles
+
+## Full-Width Pattern
+
+Replace the existing container with this pattern:
+
+```tsx
+return (
+  <div style={{ 
+    width: '100vw',                  // Full viewport width
+    marginLeft: 'calc(50% - 50vw)',  // Breaks out of parent max-width constraint
+    paddingTop: 'var(--space-4)',
+    paddingBottom: 'var(--space-4)',
+    paddingLeft: '0.5in',            // Exactly 0.5 inch margin from edge
+    paddingRight: '0.5in',           // Exactly 0.5 inch margin from edge
+    display: 'flex',
+    flexDirection: 'column',
+    gap: 'var(--space-6)'
+  }}>
+    {/* Page content */}
+  </div>
+);
+```
+
+## Key Points
+
+### The CSS Trick
+```css
+width: 100vw;                  /* Use full viewport width */
+marginLeft: calc(50% - 50vw);  /* Escape parent container */
+```
+
+This breaks out of any parent `max-w-7xl`, `max-w-6xl`, or other width constraints.
+
+### What to Replace
+
+**Common patterns to replace:**
+
+❌ **Before (Tailwind):**
+```tsx
+<div className="flex flex-col gap-6 p-6">
+<div className="max-w-7xl mx-auto px-6 py-4 space-y-6">
+<div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-6)', padding: 'var(--space-6)' }}>
+```
+
+✅ **After (Full-width):**
+```tsx
+<div style={{ 
+  width: '100vw',
+  marginLeft: 'calc(50% - 50vw)',
+  paddingTop: 'var(--space-4)',
+  paddingBottom: 'var(--space-4)',
+  paddingLeft: '0.5in', 
+  paddingRight: '0.5in',
+  display: 'flex',
+  flexDirection: 'column',
+  gap: 'var(--space-6)'
+}}>
+```
+
+## Additional Optimizations
+
+After applying the main pattern, check for these and suggest improvements:
+
+### 1. Metric Cards Grid
+If you see a metrics/cards grid:
+
+❌ **Before:**
+```tsx
+<div style={{ gridTemplateColumns: 'repeat(6, 1fr)', overflowX: 'auto' }}>
+```
+
+✅ **After:**
+```tsx
+<div style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))' }}>
+```
+
+### 2. Table Width
+Ensure tables use full width:
+
+✅ **Good:**
+```tsx
+<EnhancedDataTable ... />  // Already full width by default
+```
+
+### 3. Filter Bar
+If the page has many filters, suggest making some responsive:
+
+```tsx
+// Add className to less critical filters
+<select className="hide-on-tablet">...</select>
+<select className="hide-on-mobile">...</select>
+
+// Then add this style block
+<style>{`
+  @media (max-width: 1023px) {
+    .hide-on-tablet { display: none !important; }
+  }
+  @media (max-width: 639px) {
+    .hide-on-mobile { display: none !important; }
+  }
+`}</style>
+```
+
+## Verification Steps
+
+After making changes, tell the user to:
+
+1. **Save the file**
+2. **Hard refresh browser** (`Ctrl + Shift + R`)
+3. **Verify:**
+   - Content extends to ~0.5 inch from screen edges
+   - Tables/data components use increased width
+   - No horizontal scroll on page container
+   - Works on large screens (1920px+)
+
+## Example Usage
+
+**User says:** `/make-full-width src/features/subscription-management/pages/CustomerListPage.tsx`
+
+**You do:**
+1. Read the file
+2. Find the main container (usually first div in return statement)
+3. Replace with full-width pattern
+4. Check for metrics grids, suggest auto-fit if found
+5. Verify no linter errors
+6. Provide clear summary of changes
+
+## Use Cases
+
+**Perfect for:**
+✅ Pages with wide data tables  
+✅ Dashboard pages with metrics  
+✅ Analytics pages with charts  
+✅ List pages with many columns  
+✅ Project/task management pages
+
+**Not recommended for:**
+❌ Form pages (text becomes too wide)  
+❌ Article/content pages  
+❌ Modal/dialog content  
+❌ Mobile-first pages
+
+## Related Documentation
+
+- `.cursor/commands/make-page-full-width.md` - Detailed documentation
+- `src/features/project-management/PROJECTS_PAGE_RESPONSIVE_DESIGN.md` - Example implementation
+- `src/features/project-management/SCREEN_SIZE_REFERENCE.md` - Screen size behavior
+
+## Success Criteria
+
+✅ Main container uses full-width pattern  
+✅ 0.5 inch padding on left and right  
+✅ Breaks out of parent max-width constraints  
+✅ No linter errors  
+✅ User is informed of changes and verification steps

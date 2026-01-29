@@ -1,0 +1,524 @@
+/**
+ * Accessibility Styles
+ * 
+ * Global styles for accessibility features including:
+ * - Screen reader only content
+ * - Focus indicators
+ * - Keyboard navigation
+ * - Reduced motion support
+ * - High contrast support
+ */
+
+/* Screen Reader Only Content */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.sr-only-focusable:focus,
+.sr-only-focusable:active {
+  position: static;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  clip: auto;
+  white-space: normal;
+}
+
+/* Focus Indicators */
+*:focus {
+  outline: 2px solid var(--color-ocean-500);
+  outline-offset: 2px;
+}
+
+/* Enhanced focus indicators for keyboard navigation */
+.keyboard-navigation-active *:focus {
+  outline: 3px solid var(--color-ocean-600);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.2);
+}
+
+/* Remove focus outline for mouse users */
+.keyboard-navigation-active *:focus:not(:focus-visible) {
+  outline: none;
+  box-shadow: none;
+}
+
+/* Focus visible for modern browsers */
+*:focus-visible {
+  outline: 2px solid var(--color-ocean-500);
+  outline-offset: 2px;
+}
+
+.keyboard-navigation-active *:focus-visible {
+  outline: 3px solid var(--color-ocean-600);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.2);
+}
+
+/* Skip to content link */
+.skip-to-content {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  background: var(--color-ocean-600);
+  color: white;
+  padding: 8px 16px;
+  text-decoration: none;
+  border-radius: 0 0 4px 0;
+  z-index: 100;
+  transition: top 0.2s ease-in-out;
+}
+
+.skip-to-content:focus {
+  top: 0;
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.prefers-reduced-motion * {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+/* High Contrast Support */
+@media (prefers-contrast: high) {
+  * {
+    border-color: currentColor !important;
+  }
+  
+  button,
+  a {
+    text-decoration: underline;
+  }
+}
+
+.prefers-high-contrast * {
+  border-width: 2px;
+}
+
+.prefers-high-contrast button,
+.prefers-high-contrast a {
+  text-decoration: underline;
+}
+
+/* Accessible Button States */
+button:disabled,
+[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+button:disabled:hover,
+[aria-disabled="true"]:hover {
+  opacity: 0.5;
+}
+
+/* Accessible Form States */
+input:invalid,
+select:invalid,
+textarea:invalid,
+[aria-invalid="true"] {
+  border-color: var(--color-error-500);
+  border-width: 2px;
+}
+
+input:invalid:focus,
+select:invalid:focus,
+textarea:invalid:focus,
+[aria-invalid="true"]:focus {
+  outline-color: var(--color-error-500);
+  box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.2);
+}
+
+/* Required Field Indicator */
+[required]::after,
+[aria-required="true"]::after {
+  content: " *";
+  color: var(--color-error-500);
+}
+
+/* Accessible Table Styles */
+table {
+  border-collapse: collapse;
+}
+
+th {
+  text-align: left;
+  font-weight: 600;
+}
+
+/* Ensure table headers are announced */
+th[scope="col"],
+th[scope="row"] {
+  font-weight: 600;
+}
+
+/* Accessible Link Styles */
+a {
+  text-decoration: underline;
+  text-decoration-skip-ink: auto;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* Remove underline from navigation links */
+nav a {
+  text-decoration: none;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+/* Accessible Modal/Dialog Styles */
+[role="dialog"],
+[role="alertdialog"] {
+  position: fixed;
+  z-index: 1000;
+}
+
+/* Backdrop for modals */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 999;
+}
+
+/* Accessible Tooltip Styles */
+[role="tooltip"] {
+  position: absolute;
+  z-index: 1001;
+  padding: 8px 12px;
+  background-color: var(--color-gray-700);
+  color: white;
+  border-radius: 4px;
+  font-size: 14px;
+  max-width: 300px;
+}
+
+/* Accessible Status Indicators */
+[role="status"],
+[role="alert"] {
+  padding: 12px 16px;
+  border-radius: 4px;
+  border-width: 1px;
+  border-style: solid;
+}
+
+[role="status"] {
+  background-color: var(--color-ocean-50);
+  border-color: var(--color-ocean-200);
+  color: var(--color-ocean-800);
+}
+
+[role="alert"] {
+  background-color: var(--color-error-50);
+  border-color: var(--color-error-200);
+  color: var(--color-error-800);
+}
+
+/* Accessible Loading States */
+[aria-busy="true"] {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* Loading spinner */
+.loading-spinner {
+  border: 3px solid rgba(0, 0, 0, 0.1);
+  border-top-color: var(--color-ocean-600);
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loading-spinner {
+    animation: none;
+    border-top-color: var(--color-ocean-600);
+    border-right-color: var(--color-ocean-600);
+  }
+}
+
+/* Accessible Checkbox and Radio Styles */
+input[type="checkbox"],
+input[type="radio"] {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+}
+
+input[type="checkbox"]:focus,
+input[type="radio"]:focus {
+  outline: 2px solid var(--color-ocean-500);
+  outline-offset: 2px;
+}
+
+input[type="checkbox"]:disabled,
+input[type="radio"]:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Accessible Select Styles */
+select {
+  cursor: pointer;
+  appearance: none; /* Remove browser default arrow to prevent double arrows */
+  -webkit-appearance: none; /* Safari */
+  -moz-appearance: none; /* Firefox */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23333' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 36px;
+}
+
+select:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Accessible Progress Bar */
+[role="progressbar"] {
+  height: 8px;
+  background-color: var(--color-gray-200);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+[role="progressbar"] > div {
+  height: 100%;
+  background-color: var(--color-ocean-600);
+  transition: width 0.3s ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [role="progressbar"] > div {
+    transition: none;
+  }
+}
+
+/* Accessible Tab Styles */
+[role="tablist"] {
+  display: flex;
+  border-bottom: 2px solid var(--color-gray-200);
+}
+
+[role="tab"] {
+  padding: 12px 24px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+}
+
+[role="tab"]:hover {
+  background-color: var(--color-gray-50);
+}
+
+[role="tab"][aria-selected="true"] {
+  border-bottom-color: var(--color-ocean-600);
+  color: var(--color-ocean-800);
+  font-weight: 600;
+}
+
+[role="tab"]:focus {
+  outline: 2px solid var(--color-ocean-500);
+  outline-offset: -2px;
+}
+
+[role="tabpanel"] {
+  padding: 24px 0;
+}
+
+[role="tabpanel"]:focus {
+  outline: none;
+}
+
+/* Accessible Menu Styles */
+[role="menu"],
+[role="menubar"] {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+[role="menuitem"],
+[role="menuitemcheckbox"],
+[role="menuitemradio"] {
+  padding: 8px 16px;
+  cursor: pointer;
+}
+
+[role="menuitem"]:hover,
+[role="menuitemcheckbox"]:hover,
+[role="menuitemradio"]:hover {
+  background-color: var(--color-gray-100);
+}
+
+[role="menuitem"]:focus,
+[role="menuitemcheckbox"]:focus,
+[role="menuitemradio"]:focus {
+  background-color: var(--color-ocean-50);
+  outline: none;
+}
+
+[role="menuitem"][aria-disabled="true"],
+[role="menuitemcheckbox"][aria-disabled="true"],
+[role="menuitemradio"][aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Accessible Breadcrumb Styles */
+[aria-label="Breadcrumb"] ol,
+[aria-label="Breadcrumb"] ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+[aria-label="Breadcrumb"] li:not(:last-child)::after {
+  content: "/";
+  margin-left: 8px;
+  color: var(--color-gray-400);
+}
+
+[aria-label="Breadcrumb"] [aria-current="page"] {
+  color: var(--color-gray-900);
+  font-weight: 600;
+}
+
+/* Accessible Pagination Styles */
+[role="navigation"][aria-label*="pagination"] {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+[role="navigation"][aria-label*="pagination"] button {
+  min-width: 36px;
+  height: 36px;
+  padding: 8px;
+}
+
+[role="navigation"][aria-label*="pagination"] [aria-current="page"] {
+  background-color: var(--color-ocean-600);
+  color: white;
+  font-weight: 600;
+}
+
+/* Print Styles for Accessibility */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  
+  a[href]::after {
+    content: " (" attr(href) ")";
+  }
+  
+  abbr[title]::after {
+    content: " (" attr(title) ")";
+  }
+}
+
+/* Dark Mode Support (if implemented) */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --focus-ring-color: rgb(56, 189, 248);
+  }
+  
+  *:focus {
+    outline-color: var(--focus-ring-color);
+  }
+}
+
+/* Ensure minimum touch target size for mobile */
+@media (pointer: coarse) {
+  button,
+  a,
+  input[type="checkbox"],
+  input[type="radio"],
+  select {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+/* Accessible Error Messages */
+.error-message {
+  color: var(--color-error-600);
+  font-size: 14px;
+  margin-top: 4px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.error-message::before {
+  content: "⚠";
+  font-size: 16px;
+}
+
+/* Accessible Success Messages */
+.success-message {
+  color: var(--color-success-600);
+  font-size: 14px;
+  margin-top: 4px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.success-message::before {
+  content: "✓";
+  font-size: 16px;
+}
+
+/* Accessible Info Messages */
+.info-message {
+  color: var(--color-ocean-600);
+  font-size: 14px;
+  margin-top: 4px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.info-message::before {
+  content: "ℹ";
+  font-size: 16px;
+}

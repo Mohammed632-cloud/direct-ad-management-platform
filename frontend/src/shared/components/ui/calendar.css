@@ -1,0 +1,149 @@
+/* Professional Calendar Styling - react-day-picker v9 */
+
+/* Override default DayPicker styles with design tokens */
+.rdp {
+  --rdp-accent-color: var(--color-ocean-600);
+  --rdp-background-color: var(--color-ocean-50);
+  --rdp-accent-background-color: var(--color-ocean-600);
+  --rdp-day-font: var(--text-sm);
+  margin: 0;
+}
+
+/* Caption (Month/Year header) */
+.rdp-caption {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-top: 0.5rem;
+  padding-bottom: 1rem;
+  margin-bottom: 0.5rem;
+  position: relative;
+  min-height: 2.5rem;
+  border-bottom: 1px solid var(--color-gray-200);
+}
+
+.rdp-caption_label {
+  color: var(--color-ocean-800);
+  font-size: var(--text-base);
+  font-weight: var(--font-semibold);
+  padding: 0 0.5rem;
+  display: inline-block;
+  min-width: 120px;
+  text-align: center;
+  background-color: transparent !important;
+  border: none !important;
+  background: none !important;
+}
+
+/* Weekday headers */
+.rdp-weekday {
+  color: var(--color-gray-600);
+  font-size: var(--text-xs);
+  font-weight: var(--font-medium);
+  text-transform: uppercase;
+}
+
+/* Day buttons */
+.rdp-day_button {
+  color: var(--color-gray-700);
+  font-size: var(--text-sm);
+  border-radius: 8px;
+}
+
+/* Day button hover */
+.rdp-day_button:not(.rdp-selected):not(.rdp-disabled):hover {
+  background-color: var(--color-ocean-100);
+  color: var(--color-ocean-800);
+  transform: scale(1.05);
+  transition: all 0.2s ease;
+}
+
+/* Selected day */
+.rdp-selected .rdp-day_button {
+  background-color: var(--color-ocean-600);
+  color: var(--color-white);
+  font-weight: var(--font-semibold);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.rdp-selected .rdp-day_button:hover {
+  background-color: var(--color-ocean-700);
+}
+
+/* Today indicator */
+.rdp-today .rdp-day_button {
+  background-color: var(--color-ocean-50);
+  color: var(--color-ocean-800);
+  font-weight: var(--font-bold);
+  border: 2px solid var(--color-ocean-600);
+}
+
+.rdp-today.rdp-selected .rdp-day_button {
+  background-color: var(--color-ocean-600);
+  color: var(--color-white);
+  border-color: var(--color-ocean-700);
+}
+
+/* Outside days (from other months) */
+.rdp-outside .rdp-day_button {
+  color: var(--color-gray-400);
+  opacity: 0.5;
+}
+
+/* Disabled days */
+.rdp-disabled .rdp-day_button {
+  color: var(--color-gray-300);
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.rdp-disabled .rdp-day_button:hover {
+  background-color: transparent;
+  transform: none;
+}
+
+/* Navigation buttons */
+.rdp-button_previous,
+.rdp-button_next {
+  color: var(--color-ocean-700);
+  transition: all 0.2s ease;
+  position: absolute;
+  top: 0.25rem;
+}
+
+.rdp-button_previous {
+  left: 0;
+}
+
+.rdp-button_next {
+  right: 0;
+}
+
+.rdp-button_previous:hover,
+.rdp-button_next:hover {
+  background-color: var(--color-ocean-50);
+  transform: scale(1.1);
+}
+
+/* Month container */
+.rdp-month {
+  padding-top: 0.5rem;
+}
+
+/* Month grid spacing */
+.rdp-month_grid {
+  margin-top: 0.75rem;
+}
+
+/* Weekdays row */
+.rdp-weekdays {
+  margin-bottom: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+/* Hidden days */
+.rdp-hidden {
+  visibility: hidden;
+}
+
+

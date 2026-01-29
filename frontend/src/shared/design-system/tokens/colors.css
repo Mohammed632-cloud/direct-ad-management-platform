@@ -1,0 +1,293 @@
+/**
+ * Color Design Tokens
+ * 
+ * Centralized color palette and semantic color definitions
+ * for consistent theming across the application.
+ */
+
+:root {
+  /* === BRAND COLORS === */
+  /* Ocean Theme - Primary Brand Colors */
+  --color-ocean-50: rgb(240, 249, 255);
+  --color-ocean-100: rgb(224, 242, 254);
+  --color-ocean-200: rgb(186, 230, 253);
+  --color-ocean-300: rgb(125, 211, 252);
+  --color-ocean-400: rgb(56, 189, 248);
+  --color-ocean-500: rgb(14, 165, 233);
+  --color-ocean-600: rgb(2, 132, 199);    /* Secondary brand */
+  --color-ocean-700: rgb(3, 105, 161);
+  --color-ocean-800: rgb(7, 89, 133);     /* Primary brand */
+  --color-ocean-900: rgb(12, 74, 110);
+
+  /* === SEMANTIC COLORS === */
+  /* Success Colors */
+  --color-success-50: rgb(240, 253, 244);
+  --color-success-100: rgb(220, 252, 231);
+  --color-success-200: rgb(187, 247, 208);
+  --color-success-300: rgb(134, 239, 172);
+  --color-success-400: rgb(74, 222, 128);
+  --color-success-500: rgb(34, 197, 94);
+  --color-success-600: rgb(22, 163, 74);
+  --color-success-700: rgb(21, 128, 61);
+  --color-success-800: rgb(22, 101, 52);
+
+  /* Warning Colors */
+  --color-warning-50: rgb(255, 251, 235);
+  --color-warning-100: rgb(254, 243, 199);
+  --color-warning-200: rgb(253, 230, 138);
+  --color-warning-300: rgb(252, 211, 77);
+  --color-warning-400: rgb(251, 191, 36);
+  --color-warning-500: rgb(245, 158, 11);
+  --color-warning-600: rgb(217, 119, 6);
+  --color-warning-700: rgb(180, 83, 9);
+  --color-warning-800: rgb(146, 64, 14);
+
+  /* Error Colors */
+  --color-error-50: rgb(254, 242, 242);
+  --color-error-100: rgb(254, 226, 226);
+  --color-error-200: rgb(254, 202, 202);
+  --color-error-300: rgb(252, 165, 165);
+  --color-error-400: rgb(248, 113, 113);
+  --color-error-500: rgb(239, 68, 68);
+  --color-error-600: rgb(220, 38, 38);
+  --color-error-700: rgb(185, 28, 28);
+  --color-error-800: rgb(153, 27, 27);
+
+  /* === EXTENDED COLOR PALETTE === */
+  /* Blue Colors */
+  --color-blue-50: rgb(239, 246, 255);
+  --color-blue-100: rgb(219, 234, 254);
+  --color-blue-200: rgb(191, 219, 254);
+  --color-blue-300: rgb(147, 197, 253);
+  --color-blue-400: rgb(96, 165, 250);
+  --color-blue-500: rgb(59, 130, 246);
+  --color-blue-600: rgb(37, 99, 235);
+  --color-blue-700: rgb(29, 78, 216);
+  --color-blue-800: rgb(30, 64, 175);
+  --color-blue-900: rgb(30, 58, 138);
+
+  /* Green Colors */
+  --color-green-50: rgb(240, 253, 244);
+  --color-green-100: rgb(220, 252, 231);
+  --color-green-200: rgb(187, 247, 208);
+  --color-green-300: rgb(134, 239, 172);
+  --color-green-400: rgb(74, 222, 128);
+  --color-green-500: rgb(34, 197, 94);
+  --color-green-600: rgb(22, 163, 74);
+  --color-green-700: rgb(21, 128, 61);
+  --color-green-800: rgb(22, 101, 52);
+  --color-green-900: rgb(20, 83, 45);
+
+  /* Purple Colors */
+  --color-purple-50: rgb(250, 245, 255);
+  --color-purple-100: rgb(243, 232, 255);
+  --color-purple-200: rgb(233, 213, 255);
+  --color-purple-300: rgb(196, 181, 253);
+  --color-purple-400: rgb(167, 139, 250);
+  --color-purple-500: rgb(139, 92, 246);
+  --color-purple-600: rgb(124, 58, 237);
+  --color-purple-700: rgb(109, 40, 217);
+  --color-purple-800: rgb(91, 33, 182);
+  --color-purple-900: rgb(76, 29, 149);
+
+  /* Orange Colors */
+  --color-orange-50: rgb(255, 247, 237);
+  --color-orange-100: rgb(255, 237, 213);
+  --color-orange-200: rgb(254, 215, 170);
+  --color-orange-300: rgb(253, 186, 116);
+  --color-orange-400: rgb(251, 146, 60);
+  --color-orange-500: rgb(249, 115, 22);
+  --color-orange-600: rgb(234, 88, 12);
+  --color-orange-700: rgb(194, 65, 12);
+  --color-orange-800: rgb(154, 52, 18);
+  --color-orange-900: rgb(124, 45, 18);
+
+  /* Yellow Colors */
+  --color-yellow-50: rgb(254, 252, 232);
+  --color-yellow-100: rgb(254, 249, 195);
+  --color-yellow-200: rgb(254, 240, 138);
+  --color-yellow-300: rgb(253, 224, 71);
+  --color-yellow-400: rgb(250, 204, 21);
+  --color-yellow-500: rgb(234, 179, 8);
+  --color-yellow-600: rgb(202, 138, 4);
+  --color-yellow-700: rgb(161, 98, 7);
+  --color-yellow-800: rgb(133, 77, 14);
+  --color-yellow-900: rgb(113, 63, 18);
+
+  /* Red Colors (for form validation) */
+  --color-red-50: rgb(254, 242, 242);
+  --color-red-100: rgb(254, 226, 226);
+  --color-red-200: rgb(254, 202, 202);
+  --color-red-300: rgb(252, 165, 165);
+  --color-red-400: rgb(248, 113, 113);
+  --color-red-500: rgb(239, 68, 68);
+  --color-red-600: rgb(220, 38, 38);
+  --color-red-700: rgb(185, 28, 28);
+  --color-red-800: rgb(153, 27, 27);
+  --color-red-900: rgb(127, 29, 29);
+
+  /* === NEUTRAL COLORS === */
+  /* Gray Scale */
+  --color-gray-50: rgb(249, 250, 251);
+  --color-gray-100: rgb(243, 244, 246);
+  --color-gray-200: rgb(229, 231, 235);
+  --color-gray-300: rgb(209, 213, 219);
+  --color-gray-400: rgb(156, 163, 175);
+  --color-gray-500: rgb(107, 114, 128);
+  --color-gray-600: rgb(75, 85, 99);
+  --color-gray-700: rgb(55, 65, 81);
+  --color-gray-800: rgb(31, 41, 55);
+  --color-gray-900: rgb(17, 24, 39);
+
+  /* Pure Colors */
+  --color-white: rgb(255, 255, 255);
+  --color-black: rgb(0, 0, 0);
+
+  /* === COMPONENT-SPECIFIC COLORS === */
+  /* Tooltip Colors - Default to soft gray */
+  --tooltip-bg-default: var(--color-gray-700);    /* Soft gray background */
+  --tooltip-text-default: var(--color-white);
+  --tooltip-border-default: var(--color-gray-600);
+  --tooltip-shadow-default: rgba(0, 0, 0, 0.15);
+  
+  --tooltip-bg-ocean: var(--color-ocean-800);
+  --tooltip-text-ocean: var(--color-white);
+  --tooltip-border-ocean: var(--color-ocean-600);
+  --tooltip-shadow-ocean: rgba(12, 74, 110, 0.2);
+  
+  --tooltip-bg-light: var(--color-white);
+  --tooltip-text-light: var(--color-gray-800);
+  --tooltip-border-light: var(--color-gray-200);
+  --tooltip-shadow-light: rgba(0, 0, 0, 0.1);
+  
+  --tooltip-bg-dark: var(--color-gray-900);
+  --tooltip-text-dark: var(--color-white);
+  --tooltip-border-dark: var(--color-gray-700);
+  --tooltip-shadow-dark: rgba(0, 0, 0, 0.3);
+
+  /* Button Colors */
+  --button-primary-bg: var(--color-ocean-800);
+  --button-primary-hover: var(--color-ocean-700);
+  --button-primary-text: var(--color-white);
+  
+  --button-secondary-bg: var(--color-gray-100);
+  --button-secondary-hover: var(--color-gray-200);
+  --button-secondary-text: var(--color-gray-700);
+
+  /* Form Colors */
+  --input-border: var(--color-gray-300);
+  --input-border-focus: var(--color-ocean-500);
+  --input-bg: var(--color-white);
+  --input-text: var(--color-gray-900);
+  --input-placeholder: var(--color-gray-400);
+  --label-color: var(--color-ocean-600);       /* Ocean blue 600 for all field labels */
+  --form-field-border: var(--color-gray-300);
+  --form-field-text: var(--color-gray-900);
+
+  /* Interactive States */
+  --hover-overlay: rgba(0, 0, 0, 0.05);
+  --active-overlay: rgba(0, 0, 0, 0.1);
+  --focus-ring: var(--color-ocean-500);
+  --focus-ring-offset: var(--color-white);
+}
+
+/* === DARK MODE OVERRIDES === */
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* Invert neutral colors for dark mode */
+    --color-gray-50: rgb(17, 24, 39);
+    --color-gray-100: rgb(31, 41, 55);
+    --color-gray-200: rgb(55, 65, 81);
+    --color-gray-300: rgb(75, 85, 99);
+    --color-gray-400: rgb(107, 114, 128);
+    --color-gray-500: rgb(156, 163, 175);
+    --color-gray-600: rgb(209, 213, 219);
+    --color-gray-700: rgb(229, 231, 235);
+    --color-gray-800: rgb(243, 244, 246);
+    --color-gray-900: rgb(249, 250, 251);
+
+    /* Adjust component colors for dark mode */
+    --input-bg: var(--color-gray-800);
+    --input-border: var(--color-gray-600);
+    --input-text: var(--color-gray-100);
+    
+    --button-secondary-bg: var(--color-gray-700);
+    --button-secondary-hover: var(--color-gray-600);
+    --button-secondary-text: var(--color-gray-100);
+
+    /* Adjust extended colors for better dark mode contrast */
+    --color-blue-50: rgb(30, 58, 138);
+    --color-green-50: rgb(20, 83, 45);
+    --color-purple-50: rgb(76, 29, 149);
+    --color-orange-50: rgb(124, 45, 18);
+    --color-yellow-50: rgb(113, 63, 18);
+    --color-red-50: rgb(127, 29, 29);
+  }
+}
+
+/* === UTILITY CLASSES === */
+.text-ocean { color: var(--color-ocean-800); }
+.text-ocean-light { color: var(--color-ocean-600); }
+.bg-ocean { background-color: var(--color-ocean-800); }
+.bg-ocean-light { background-color: var(--color-ocean-50); }
+.border-ocean { border-color: var(--color-ocean-600); }
+
+.text-success { color: var(--color-success-600); }
+.bg-success { background-color: var(--color-success-500); }
+.bg-success-light { background-color: var(--color-success-50); }
+
+.text-warning { color: var(--color-warning-600); }
+.bg-warning { background-color: var(--color-warning-500); }
+.bg-warning-light { background-color: var(--color-warning-50); }
+
+.text-error { color: var(--color-error-600); }
+.bg-error { background-color: var(--color-error-500); }
+.bg-error-light { background-color: var(--color-error-50); }
+
+/* Extended Color Utilities */
+.text-blue { color: var(--color-blue-600); }
+.bg-blue { background-color: var(--color-blue-500); }
+.bg-blue-light { background-color: var(--color-blue-50); }
+
+.text-green { color: var(--color-green-600); }
+.bg-green { background-color: var(--color-green-500); }
+.bg-green-light { background-color: var(--color-green-50); }
+
+.text-purple { color: var(--color-purple-600); }
+.bg-purple { background-color: var(--color-purple-500); }
+.bg-purple-light { background-color: var(--color-purple-50); }
+
+.text-orange { color: var(--color-orange-600); }
+.bg-orange { background-color: var(--color-orange-500); }
+.bg-orange-light { background-color: var(--color-orange-50); }
+
+.text-yellow { color: var(--color-yellow-600); }
+.bg-yellow { background-color: var(--color-yellow-500); }
+.bg-yellow-light { background-color: var(--color-yellow-50); }
+
+.text-red { color: var(--color-red-600); }
+.bg-red { background-color: var(--color-red-500); }
+.bg-red-light { background-color: var(--color-red-50); }
+
+/* Form Label Styling - Ocean Blue 600 for ALL labels */
+.text-label { 
+  color: var(--label-color); 
+  font-weight: 500;
+}
+
+/* Ocean color utilities for form labels */
+.text-ocean-600 { 
+  color: var(--color-ocean-600); 
+}
+
+/* === ALPHA COLORS === */
+:root {
+  /* Alpha Colors for Overlays and Transparency */
+  --color-white-alpha-10: rgba(255, 255, 255, 0.1);
+  --color-white-alpha-15: rgba(255, 255, 255, 0.15);
+  --color-white-alpha-90: rgba(255, 255, 255, 0.9);
+  --color-black-alpha-10: rgba(0, 0, 0, 0.1);
+  --color-black-alpha-30: rgba(0, 0, 0, 0.3);
+  --color-black-alpha-50: rgba(0, 0, 0, 0.5);
+  --color-black-alpha-70: rgba(0, 0, 0, 0.7);
+}

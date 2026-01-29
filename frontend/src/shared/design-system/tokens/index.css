@@ -1,0 +1,587 @@
+/**
+ * Design Tokens - Main Import File
+ * 
+ * Imports all design token files in the correct order
+ * to ensure proper CSS cascade and token availability.
+ */
+
+/* Import design tokens in dependency order */
+@import './colors.css';
+@import './spacing.css';
+@import './typography.css';
+@import './animations.css';
+@import './borders.css';
+@import './shadows.css';
+@import './layout.css';
+
+/* === CONSOLIDATED DESIGN TOKENS === */
+/* This file consolidates the existing design-tokens.css content */
+/* with the new organized token structure */
+
+:root {
+  /* === COMPONENT SIZING === */
+  /* Form Field Height Tokens */
+  --form-field-height-regular: 2.5rem;  /* 40px - Regular pages */
+  --form-field-height-modal: 2.25rem;   /* 36px - Modal windows */
+  
+  /* Close Button Size Tokens - intentionally oversized for better visibility */
+  --close-button-size-xs: 1.25rem;  /* 20px */
+  --close-button-size-sm: 1.5rem;   /* 24px */
+  --close-button-size-md: 1.75rem;  /* 28px */
+  --close-button-size-lg: 2rem;     /* 32px */
+  --close-button-size-xl: 2.5rem;   /* 40px */
+  --close-button-size-2xl: 3rem;    /* 48px */
+  
+  /* Page close button - larger than standard */
+  --close-button-page-size: 3rem; /* 48px - larger for page closes */
+  
+  /* Interactive states */
+  --close-button-opacity-default: 0.8;
+  --close-button-opacity-hover: 1;
+  --close-button-scale-hover: 1.1;
+  --close-button-transition: all 0.2s ease-in-out;
+  
+  /* Close button colors (using color tokens) */
+  --close-button-color-default: var(--color-gray-500);
+  --close-button-color-hover: var(--color-gray-700);
+  --close-button-bg-hover: var(--color-gray-100);
+  
+  /* Dark theme colors */
+  --close-button-color-dark: var(--color-gray-300);
+  --close-button-color-dark-hover: var(--color-white);
+  --close-button-bg-dark-hover: rgba(255, 255, 255, 0.1);
+  
+  /* Colored background colors */
+  --close-button-color-colored: var(--color-white);
+  --close-button-bg-colored-hover: rgba(255, 255, 255, 0.2);
+
+  /* === BORDER RADIUS === */
+  --radius-none: 0;
+  --radius-sm: 0.125rem;   /* 2px */
+  --radius-md: 0.25rem;    /* 4px */
+  --radius-lg: 0.5rem;     /* 8px */
+  --radius-xl: 0.75rem;    /* 12px */
+  --radius-2xl: 1rem;      /* 16px */
+  --radius-full: 9999px;   /* fully rounded */
+
+  /* === Z-INDEX SCALE === */
+  --z-dropdown: 50;
+  --z-sticky: 20;
+  --z-fixed: 30;
+  --z-modal-backdrop: 40;
+  --z-modal: 50;
+  --z-popover: 60;
+  --z-tooltip: 70;
+  --z-toast: 80;
+  --z-max: 9999;
+
+  /* === PAGE HEADER STYLING === */
+  --page-header-accent-width: 4px;
+  --page-header-accent-color: var(--color-ocean-600);
+  --page-subheader-text-color: var(--color-gray-700);
+  --page-subheader-font-size: var(--text-lg);
+  --page-subheader-font-weight: var(--font-semibold);
+
+  /* === ICON SIZING === */
+  --icon-size-xs: 0.75rem;   /* 12px */
+  --icon-size-sm: 1rem;      /* 16px */
+  --icon-size-md: 1.25rem;   /* 20px */
+  --icon-size-lg: 1.5rem;    /* 24px */
+  --icon-size-xl: 2rem;      /* 32px */
+  --icon-size-2xl: 2.5rem;   /* 40px */
+  --icon-size-3xl: 3rem;     /* 48px */
+
+  /* === ALIGNMENT TOKENS === */
+  /* Metric Card Alignment */
+  --metric-card-text-align: center;
+  --metric-card-content-align: center;
+  --metric-card-justify: center;
+  --metric-card-padding: var(--space-4);  /* 16px */
+  --metric-card-icon-size: var(--icon-size-lg);  /* 24px */
+  
+  /* Form Field Alignment */
+  --form-field-label-align: left;
+  --form-field-text-align: left;
+  --form-row-align-items: flex-end; /* Align fields to bottom of row */
+  
+  /* Grid Alignment */
+  --grid-align-items: start; /* Default grid alignment */
+  --grid-justify-items: stretch;
+  
+  /* Stat Card Alignment */
+  --stat-card-value-align: center;
+  --stat-card-label-align: center;
+
+  /* === BREAKPOINTS (for reference) === */
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1536px;
+}
+
+/* === FORM CONSISTENCY UTILITIES === */
+/* Updated to use design tokens for heights */
+.form-field-base {
+  height: var(--form-field-height-regular) !important; /* 40px */
+  padding: 8px 12px !important;
+  border: 1px solid #d1d5db !important;
+    /* Gray-300 border */
+    border-radius: 6px !important;
+  font-size: 14px !important;
+  background-color: white !important;
+  color: #111827 !important;
+  transition: border-color 150ms ease-out, box-shadow 150ms ease-out !important;
+}
+
+.form-field-base:focus {
+  outline: none !important;
+  border: 1px solid #2563eb !important;
+    /* Blue-600 border on focus */
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.1) !important;
+}
+
+.form-field-base::placeholder {
+  color: #9ca3af !important;
+}
+
+/* Modal form field styling - smaller height for compact modals */
+.form-field-modal {
+  height: var(--form-field-height-modal) !important; /* 36px */
+  padding: 8px 12px !important;
+  border: 1px solid #d1d5db !important;
+    /* Gray-300 border */
+    border-radius: 6px !important;
+  font-size: 14px !important;
+  background-color: white !important;
+  color: #111827 !important;
+  transition: border-color 150ms ease-out, box-shadow 150ms ease-out !important;
+}
+
+.form-field-modal:focus {
+  outline: none !important;
+  border: 1px solid #2563eb !important;
+    /* Blue-600 border on focus */
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.1) !important;
+}
+
+.form-field-modal::placeholder {
+  color: #9ca3af !important;
+}
+
+/* === FILTER BAR UTILITIES === */
+/* Dedicated styling for filter bar components */
+.filter-field-base {
+  height: var(--form-field-height-regular) !important; /* 40px */
+  padding: 8px 12px !important;
+  border: none !important;
+  border-radius: 0px !important;
+  font-size: 14px !important;
+  background-color: white !important;
+  color: #111827 !important;
+  transition: background-color 150ms ease-out !important;
+}
+
+/* First filter field - rounded left corners (works with wrapper divs) */
+.filter-field-base:first-child,
+div:first-child > .filter-field-base {
+  border-top-left-radius: 6px !important;
+  border-bottom-left-radius: 6px !important;
+}
+
+/* Last filter field - rounded right corners (works with wrapper divs) */
+.filter-field-base:last-child,
+div:last-child > .filter-field-base {
+  border-top-right-radius: 6px !important;
+  border-bottom-right-radius: 6px !important;
+}
+
+.filter-field-base:focus {
+  outline: none !important;
+  background-color: #f9fafb !important;
+}
+
+.filter-field-base:hover {
+  background-color: #f9fafb !important;
+}
+
+/* Emergency fix - ensure all form inputs have borders */
+input[type="text"], 
+input[type="email"], 
+input[type="number"], 
+input[type="password"],
+select,
+textarea {
+  border: 1px solid #d1d5db !important;
+  border-radius: 6px !important;
+  padding: 8px 12px !important;
+  background-color: white !important;
+}
+
+input[type="text"]:focus, 
+input[type="email"]:focus, 
+input[type="number"]:focus, 
+input[type="password"]:focus,
+select:focus,
+textarea:focus {
+  border-color: #3b82f6 !important;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.1) !important;
+  outline: none !important;
+}
+
+.form-label-base {
+  display: block;
+  font-size: var(--label-text-size);
+  font-weight: var(--label-font-weight);
+  color: var(--label-color);
+  margin-bottom: var(--form-label-margin-bottom);
+  line-height: var(--leading-normal);
+}
+
+/* Form layout utilities */
+.form-section {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4) var(--space-3); /* 16px vertical, 12px horizontal */
+  align-items: var(--form-row-align-items);
+}
+
+.form-field-wrapper {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-field-wrapper--fillable {
+  flex-grow: 2;
+  min-width: 20rem;
+}
+
+.form-field-wrapper--standard {
+  min-width: 12rem;
+}
+
+.form-field-wrapper--compact {
+  flex-grow: 0.5;
+  min-width: 8rem;
+}
+
+/* Metric Card Utilities */
+.metric-card {
+  display: flex;
+  flex-direction: column;
+  align-items: var(--metric-card-content-align);
+  justify-content: var(--metric-card-justify);
+  text-align: var(--metric-card-text-align);
+}
+
+.metric-card__value {
+  text-align: var(--stat-card-value-align);
+}
+
+.metric-card__label {
+  text-align: var(--stat-card-label-align);
+}
+
+/* Grid alignment utilities */
+.grid-aligned {
+  align-items: var(--grid-align-items);
+}
+
+.form-row-aligned {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-end; /* All fields align to bottom */
+}
+
+.form-row-aligned > * {
+  flex: 1;
+  min-width: 0;
+}
+
+/* === COMPONENT UTILITY CLASSES === */
+/* Close Button Classes - NO CIRCLE BACKGROUND */
+.close-button-base {
+  opacity: var(--close-button-opacity-default);
+  transition: var(--close-button-transition);
+  color: var(--close-button-color-default);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border: none !important;
+  background: transparent !important;
+  border-radius: 0 !important;
+}
+
+.close-button-base:hover {
+  opacity: var(--close-button-opacity-hover);
+  transform: scale(var(--close-button-scale-hover));
+  color: var(--close-button-color-hover);
+  background: transparent !important;
+  border-radius: 0 !important;
+}
+
+.close-button-base:focus {
+  outline: 2px solid var(--color-ocean-500);
+  outline-offset: 2px;
+}
+
+/* Size variants - no background, just icon */
+.close-button-xs {
+  width: var(--close-button-size-xs);
+  height: var(--close-button-size-xs);
+  padding: 0;
+}
+
+.close-button-sm {
+  width: var(--close-button-size-sm);
+  height: var(--close-button-size-sm);
+  padding: 0;
+}
+
+.close-button-md {
+  width: var(--close-button-size-md);
+  height: var(--close-button-size-md);
+  padding: 0;
+}
+
+.close-button-lg {
+  width: var(--close-button-size-lg);
+  height: var(--close-button-size-lg);
+  padding: 0;
+}
+
+.close-button-xl {
+  width: var(--close-button-size-xl);
+  height: var(--close-button-size-xl);
+  padding: 0;
+}
+
+.close-button-2xl {
+  width: var(--close-button-size-2xl);
+  height: var(--close-button-size-2xl);
+  padding: 0;
+}
+
+/* Theme variants */
+.close-button-dark {
+  color: var(--close-button-color-dark);
+}
+
+.close-button-dark:hover {
+  color: var(--close-button-color-dark-hover);
+}
+
+.close-button-colored {
+  color: var(--close-button-color-colored);
+}
+
+.close-button-colored:hover {
+  color: var(--close-button-color-colored);
+}
+
+.close-button-danger {
+  color: var(--color-error-500);
+}
+
+.close-button-danger:hover {
+  color: var(--color-error-600);
+}
+
+/* Utility classes for common combinations */
+.close-button-modal {
+  @apply close-button-base close-button-md;
+  position: absolute;
+  top: var(--space-4);
+  right: var(--space-4);
+}
+
+.close-button-page {
+  @apply close-button-base;
+  position: absolute;
+  top: var(--space-4);
+  right: var(--space-4);
+  width: var(--close-button-page-size);
+  height: var(--close-button-page-size);
+  padding: var(--space-3);
+  z-index: var(--z-fixed);
+}
+
+.close-button-oversized {
+  width: 3rem !important; /* 48px - even larger than page size */
+  height: 3rem !important; /* 48px - even larger than page size */
+  padding: 0 !important; /* No padding - icon fills the space */
+}
+
+.close-button-card {
+  @apply close-button-base close-button-sm;
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+}
+
+.close-button-inline {
+  @apply close-button-base close-button-sm;
+  margin-left: var(--space-2);
+}
+
+.close-button-badge {
+  @apply close-button-base close-button-xs;
+  margin-left: var(--space-1);
+}
+
+/* === PAGE HEADER UTILITY CLASSES === */
+.page-subheader {
+  font-size: var(--page-subheader-font-size);
+  font-weight: var(--page-subheader-font-weight);
+  color: var(--page-subheader-text-color);
+  margin-bottom: var(--space-4);
+}
+
+/* Accent bar variant - only for accordion-style pages */
+.page-subheader--accordion {
+  position: relative;
+  padding-left: calc(var(--page-header-accent-width) + var(--space-3));
+}
+
+.page-subheader--accordion::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: var(--page-header-accent-width);
+  background-color: var(--page-header-accent-color);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+/* === TOOLTIP UTILITY CLASSES === */
+.tooltip-default {
+  background-color: var(--tooltip-bg-default);
+  color: var(--tooltip-text-default);
+  border-color: var(--tooltip-border-default);
+  box-shadow: 0 10px 15px -3px var(--tooltip-shadow-default), 0 4px 6px -2px var(--tooltip-shadow-default);
+}
+
+.tooltip-ocean {
+  background-color: var(--tooltip-bg-ocean);
+  color: var(--tooltip-text-ocean);
+  border-color: var(--tooltip-border-ocean);
+  box-shadow: 0 10px 15px -3px var(--tooltip-shadow-ocean), 0 4px 6px -2px var(--tooltip-shadow-ocean);
+}
+
+.tooltip-light {
+  background-color: var(--tooltip-bg-light);
+  color: var(--tooltip-text-light);
+  border-color: var(--tooltip-border-light);
+  box-shadow: 0 10px 15px -3px var(--tooltip-shadow-light), 0 4px 6px -2px var(--tooltip-shadow-light);
+}
+
+.tooltip-dark {
+  background-color: var(--tooltip-bg-dark);
+  color: var(--tooltip-text-dark);
+  border-color: var(--tooltip-border-dark);
+  box-shadow: 0 10px 15px -3px var(--tooltip-shadow-dark), 0 4px 6px -2px var(--tooltip-shadow-dark);
+}
+
+.tooltip-base {
+  position: fixed;
+  z-index: var(--z-tooltip);
+  padding: var(--tooltip-padding-y) var(--tooltip-padding-x);
+  font-size: var(--tooltip-text-size);
+  line-height: var(--tooltip-line-height);
+  border-radius: var(--tooltip-border-radius);
+  border-width: 1px;
+  pointer-events: none;
+  user-select: none;
+  animation: tooltip-fade-in var(--tooltip-animation-duration) var(--tooltip-animation-timing);
+}
+
+/* Tooltip arrow styles */
+.tooltip-arrow {
+  position: absolute;
+  width: var(--tooltip-arrow-size);
+  height: var(--tooltip-arrow-size);
+  transform: rotate(45deg);
+  border-left-width: 1px;
+  border-top-width: 1px;
+}
+
+.tooltip-arrow-top {
+  bottom: calc(-1 * var(--tooltip-arrow-size) / 2);
+  left: 50%;
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.tooltip-arrow-bottom {
+  top: calc(-1 * var(--tooltip-arrow-size) / 2);
+  left: 50%;
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.tooltip-arrow-left {
+  right: calc(-1 * var(--tooltip-arrow-size) / 2);
+  top: 50%;
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.tooltip-arrow-right {
+  left: calc(-1 * var(--tooltip-arrow-size) / 2);
+  top: 50%;
+  transform: translateY(-50%) rotate(45deg);
+}
+
+/* === ACCESSIBILITY IMPROVEMENTS === */
+.close-button-base[aria-label]:focus::after {
+  content: attr(aria-label);
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--color-gray-900);
+  color: var(--color-white);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-md);
+  font-size: var(--text-xs);
+  white-space: nowrap;
+  z-index: var(--z-tooltip);
+  pointer-events: none;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .close-button-base {
+    border: 1px solid currentColor;
+  }
+  
+  .close-button-base:hover {
+    background-color: currentColor;
+    color: var(--color-white);
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .close-button-base {
+    transition: none;
+  }
+  
+  .close-button-base:hover {
+    transform: none;
+  }
+  
+  .tooltip-base {
+    animation: none;
+  }
+}
+
+/* Print styles */
+@media print {
+  .close-button-base,
+  .tooltip-base {
+    display: none;
+  }
+}

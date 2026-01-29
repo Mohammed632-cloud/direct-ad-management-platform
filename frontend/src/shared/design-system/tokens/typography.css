@@ -1,0 +1,259 @@
+/**
+ * Typography Design Tokens
+ * 
+ * Font scales, weights, line heights, and text styles
+ * for consistent typography across the application.
+ */
+
+:root {
+  /* === FONT FAMILIES === */
+  --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Consolas, "Liberation Mono", Menlo, monospace;
+
+  /* === FONT SIZES === */
+  --text-xs: 0.75rem;     /* 12px */
+  --text-sm: 0.875rem;    /* 14px */
+  --text-base: 1rem;      /* 16px */
+  --text-lg: 1.125rem;    /* 18px */
+  --text-xl: 1.25rem;     /* 20px */
+  --text-2xl: 1.5rem;     /* 24px */
+  --text-3xl: 1.875rem;   /* 30px */
+  --text-4xl: 2.25rem;    /* 36px */
+  --text-5xl: 3rem;       /* 48px */
+  --text-6xl: 3.75rem;    /* 60px */
+
+  /* === LINE HEIGHTS === */
+  --leading-none: 1;
+  --leading-tight: 1.25;
+  --leading-snug: 1.375;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.625;
+  --leading-loose: 2;
+
+  /* === FONT WEIGHTS === */
+  --font-thin: 100;
+  --font-extralight: 200;
+  --font-light: 300;
+  --font-normal: 400;
+  --font-medium: 500;
+  --font-semibold: 600;
+  --font-bold: 700;
+  --font-extrabold: 800;
+  --font-black: 900;
+
+  /* === SEMANTIC TYPOGRAPHY === */
+  /* UI Text Styles */
+  --text-ui-xs: var(--text-xs);
+  --text-ui-sm: var(--text-sm);
+  --text-ui-base: var(--text-sm);     /* 14px - Standard UI text */
+  --text-ui-lg: var(--text-base);     /* 16px - Emphasis text */
+
+  /* Heading Styles */
+  --text-heading-sm: var(--text-base);   /* 16px - Small headings */
+  --text-heading-md: var(--text-lg);     /* 18px - Section headers */
+  --text-heading-lg: var(--text-xl);     /* 20px - Page headers */
+  --text-heading-xl: var(--text-2xl);    /* 24px - Main headers */
+
+  /* Body Text */
+  --text-body-sm: var(--text-sm);        /* 14px - Small body text */
+  --text-body-base: var(--text-base);    /* 16px - Standard body text */
+  --text-body-lg: var(--text-lg);        /* 18px - Large body text */
+
+  /* Helper Text */
+  --text-helper: var(--text-xs);         /* 12px - Helper/caption text */
+  --text-label: var(--text-sm);          /* 14px - Form labels */
+
+  /* === COMPONENT-SPECIFIC TYPOGRAPHY === */
+  /* Button Text */
+  --button-text-sm: var(--text-sm);
+  --button-text-md: var(--text-sm);
+  --button-text-lg: var(--text-base);
+  --button-font-weight: var(--font-medium);
+
+  /* Form Text */
+  --input-text-size: var(--text-sm);
+  --input-placeholder-size: var(--text-sm);
+  --label-text-size: var(--text-sm);
+  --label-font-weight: var(--font-medium);
+  --label-color: var(--color-ocean-600);       /* Ocean blue 600 for labels */
+  --helper-text-size: var(--text-xs);
+
+  /* Table Text */
+  --table-header-size: var(--text-sm);
+  --table-header-weight: var(--font-medium);
+  --table-cell-size: var(--text-sm);
+  --table-cell-weight: var(--font-normal);
+
+  /* Tooltip Text */
+  --tooltip-text-size: var(--text-sm);
+  --tooltip-line-height: var(--leading-tight);
+
+  /* Badge/Tag Text */
+  --badge-text-size: var(--text-xs);
+  --badge-font-weight: var(--font-medium);
+
+  /* Navigation Text */
+  --nav-text-size: var(--text-sm);
+  --nav-font-weight: var(--font-medium);
+
+  /* === TEXT COLORS === */
+  /* Primary Text Colors */
+  --text-primary: var(--color-gray-900);
+  --text-secondary: var(--color-gray-600);
+  --text-tertiary: var(--color-gray-500);
+  --text-quaternary: var(--color-gray-400);
+  --text-muted: var(--color-gray-400);
+
+  /* Semantic Text Colors */
+  --text-success: var(--color-success-600);
+  --text-warning: var(--color-warning-600);
+  --text-error: var(--color-error-600);
+  --text-info: var(--color-ocean-600);
+
+  /* Interactive Text Colors */
+  --text-link: var(--color-ocean-600);
+  --text-link-hover: var(--color-ocean-700);
+  --text-link-visited: var(--color-ocean-800);
+
+  /* Inverted Text Colors (for dark backgrounds) */
+  --text-inverted-primary: var(--color-white);
+  --text-inverted-secondary: var(--color-gray-200);
+  --text-inverted-tertiary: var(--color-gray-400);
+}
+
+/* === DARK MODE OVERRIDES === */
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* Invert text colors for dark mode */
+    --text-primary: var(--color-gray-100);
+    --text-secondary: var(--color-gray-300);
+    --text-tertiary: var(--color-gray-400);
+    --text-quaternary: var(--color-gray-500);
+
+    /* Adjust link colors for dark mode */
+    --text-link: var(--color-ocean-400);
+    --text-link-hover: var(--color-ocean-300);
+    --text-link-visited: var(--color-ocean-500);
+
+    /* Inverted colors for dark mode */
+    --text-inverted-primary: var(--color-gray-900);
+    --text-inverted-secondary: var(--color-gray-700);
+    --text-inverted-tertiary: var(--color-gray-500);
+  }
+}
+
+/* === UTILITY CLASSES === */
+/* Font sizes */
+.text-xs { font-size: var(--text-xs); }
+.text-sm { font-size: var(--text-sm); }
+.text-base { font-size: var(--text-base); }
+.text-lg { font-size: var(--text-lg); }
+.text-xl { font-size: var(--text-xl); }
+.text-2xl { font-size: var(--text-2xl); }
+
+/* Font weights */
+.font-light { font-weight: var(--font-light); }
+.font-normal { font-weight: var(--font-normal); }
+.font-medium { font-weight: var(--font-medium); }
+.font-semibold { font-weight: var(--font-semibold); }
+.font-bold { font-weight: var(--font-bold); }
+
+/* Line heights */
+.leading-tight { line-height: var(--leading-tight); }
+.leading-normal { line-height: var(--leading-normal); }
+.leading-relaxed { line-height: var(--leading-relaxed); }
+
+/* Text colors */
+.text-primary { color: var(--text-primary); }
+.text-secondary { color: var(--text-secondary); }
+.text-tertiary { color: var(--text-tertiary); }
+.text-success { color: var(--text-success); }
+.text-warning { color: var(--text-warning); }
+.text-error { color: var(--text-error); }
+.text-info { color: var(--text-info); }
+
+/* Semantic typography classes */
+.text-ui-base {
+  font-size: var(--text-ui-base);
+  line-height: var(--leading-normal);
+  color: var(--text-primary);
+}
+
+.text-heading-md {
+  font-size: var(--text-heading-md);
+  font-weight: var(--font-semibold);
+  line-height: var(--leading-tight);
+  color: var(--text-primary);
+}
+
+.text-body-base {
+  font-size: var(--text-body-base);
+  line-height: var(--leading-normal);
+  color: var(--text-secondary);
+}
+
+.text-helper {
+  font-size: var(--text-helper);
+  line-height: var(--leading-normal);
+  color: var(--text-tertiary);
+}
+
+.text-label {
+  font-size: var(--text-label);
+  font-weight: var(--font-medium);
+  line-height: var(--leading-normal);
+  color: var(--label-color);                   /* Ocean blue for all labels */
+}
+
+/* Link styles */
+.link {
+  color: var(--text-link);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  transition: all 0.2s ease;
+}
+
+.link:hover {
+  color: var(--text-link-hover);
+  text-decoration-color: currentColor;
+}
+
+/* Text alignment */
+.text-left { text-align: left; }
+.text-center { text-align: center; }
+.text-right { text-align: right; }
+
+/* Text transform */
+.uppercase { text-transform: uppercase; }
+.lowercase { text-transform: lowercase; }
+.capitalize { text-transform: capitalize; }
+
+/* Text decoration */
+.underline { text-decoration: underline; }
+.no-underline { text-decoration: none; }
+
+/* Text overflow */
+.truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.text-ellipsis {
+  text-overflow: ellipsis;
+}
+
+/* Responsive typography */
+@media (max-width: 640px) {
+  .text-responsive-lg {
+    font-size: var(--text-base);
+  }
+  
+  .text-responsive-xl {
+    font-size: var(--text-lg);
+  }
+  
+  .text-responsive-2xl {
+    font-size: var(--text-xl);
+  }
+}
